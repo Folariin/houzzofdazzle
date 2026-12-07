@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houzz of Dazzle — Event Styling &amp; Decor</title>
+<meta name="description" content="Natural, considered event styling for weddings, private celebrations and corporate events.">
+<link rel="icon" href="../assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#eee9df; --oat:#e3dbcc; --white:#faf8f3; --sage:#a4af96; --sage-2:#cdd3c2; --sage-dk:#5f6b54;
+  --moss:#33402e; --clay:#c9825f; --clay-dk:#8f4f31; --muted:#4e5547;
+  --f:"Fraunces", Georgia, serif; --k:"Karla", "Segoe UI", sans-serif;
+  --wrap:1280px; --gut:clamp(20px,4.5vw,64px);
+  --ease:cubic-bezier(.25,1,.3,1);
+  --leaf:46% 0 46% 0 / 30% 0 30% 0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--sage) var(--linen)}
+body{background:var(--linen);color:var(--moss);font:400 17px/1.75 var(--k);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--sage);color:var(--moss)}
+:focus-visible{outline:2px solid var(--clay-dk);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto}
+.f{font-family:var(--f);font-variation-settings:"SOFT" 100;font-weight:300}
+.f em{font-style:italic;color:var(--clay-dk)}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:22px var(--gut);position:relative;z-index:20}
+.hdr .logo img{height:78px;mix-blend-mode:multiply}
+.hdr .r{display:flex;gap:10px;align-items:center}
+.hdr .enq{font:500 15px/1 var(--k);text-decoration:none;padding:14px 18px;border-radius:999px;transition:background .3s}
+.hdr .enq:hover{background:var(--oat)}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--k);background:var(--moss);color:var(--linen);border:0;border-radius:999px;padding:14px 20px;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:60;background:var(--sage-2);display:grid;grid-template-columns:1.2fr 1fr;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.ov.open{opacity:1;visibility:visible}
+.ov nav{display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut)}
+.ov nav a{font:300 clamp(2.4rem,6vw,4.6rem)/1.2 var(--f);font-variation-settings:"SOFT" 100;text-decoration:none;transform:translateY(20px);opacity:0;transition:transform .7s var(--ease),opacity .7s}
+.ov.open nav a{transform:none;opacity:1}
+.ov.open nav a:nth-child(2){transition-delay:.05s}.ov.open nav a:nth-child(3){transition-delay:.1s}.ov.open nav a:nth-child(4){transition-delay:.15s}.ov.open nav a:nth-child(5){transition-delay:.2s}
+.ov nav a:hover{font-style:italic;color:var(--clay-dk)}
+.ov figure{margin:6vh 6vh 6vh 0;border-radius:var(--leaf);overflow:hidden}
+.ov figure img{width:100%;height:100%;object-fit:cover}
+.ov .close{position:absolute;top:24px;right:var(--gut);background:var(--moss);color:var(--linen);border:0;border-radius:999px;padding:14px 20px;font:500 15px/1 var(--k);cursor:pointer}
+@media (max-width:760px){.ov{grid-template-columns:1fr}.ov figure{display:none}.hdr .enq{display:none}.hdr .logo img{height:60px}}
+
+/* hero */
+.hero{padding:clamp(20px,4vw,50px) 0 clamp(80px,10vw,140px)}
+.hero-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,5vw,80px);align-items:end}
+.hero h1{font-size:clamp(3rem,6.6vw,6.4rem);line-height:1;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.hero p{font-size:clamp(17px,1.3vw,19px);color:var(--muted);max-width:40ch;margin:28px 0 30px}
+.hero .ctas{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--k);text-decoration:none;padding:17px 24px;border-radius:999px;background:var(--moss);color:var(--linen);transition:background .3s}
+.btn:hover{background:var(--clay-dk)}
+.tlink{font:500 15px/1 var(--k);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--clay)}
+.occ-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid rgba(51,64,46,.2)}
+.occ-links a{font-size:14px;text-decoration:none;padding:9px 14px;border:1px solid rgba(51,64,46,.3);border-radius:999px;transition:background .3s}
+.occ-links a:hover{background:var(--white)}
+.hero-art{position:relative;padding-bottom:12%}
+.hero-art .big{border-radius:var(--leaf);overflow:hidden;aspect-ratio:4/4.6;animation:grow 1.8s var(--ease) both}
+.hero-art .big img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-art .small{position:absolute;left:-14%;bottom:0;width:42%;border-radius:var(--leaf);overflow:hidden;aspect-ratio:1/1;border:10px solid var(--linen);animation:grow 1.8s .25s var(--ease) both}
+.hero-art .small img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero-art figcaption{position:absolute;right:0;bottom:2%;font:300 italic 15px/1.4 var(--f);color:var(--muted);text-align:right;max-width:24ch}
+@keyframes grow{from{clip-path:inset(30% 30% 30% 30% round 40%);opacity:.3}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1;margin:0 0 10px 14%}.hero-art figcaption{display:none}}
+
+/* journal portfolio */
+.journal{padding:clamp(80px,10vw,140px) 0;background:var(--white)}
+.j-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(30px,6vw,100px)}
+.j-side{position:sticky;top:40px;align-self:start}
+.j-side h2{font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.02;letter-spacing:-.015em}
+.j-side p{color:var(--muted);margin-top:18px;max-width:34ch}
+.j-now{margin-top:40px;padding-top:18px;border-top:1px solid rgba(51,64,46,.2)}
+.j-now small{font:500 12px/1 var(--k);letter-spacing:.14em;text-transform:uppercase;color:var(--sage-dk)}
+.j-now b{display:block;font:300 1.7rem/1.2 var(--f);font-variation-settings:"SOFT" 100;margin-top:10px;transition:opacity .3s}
+.j-now span{display:block;color:var(--muted);font-size:15px}
+.j-list{display:flex;flex-direction:column;gap:clamp(60px,9vw,130px)}
+.j-item figure{border-radius:6px 120px 6px 6px;overflow:hidden}
+.j-item:nth-child(2n) figure{border-radius:120px 6px 6px 6px}
+.j-item img{width:100%;object-fit:cover}
+.j-item:nth-child(1){width:100%}.j-item:nth-child(1) img{aspect-ratio:4/4.4}
+.j-item:nth-child(2){width:74%;margin-left:auto}.j-item:nth-child(2) img{aspect-ratio:4/5}
+.j-item:nth-child(3){width:84%}.j-item:nth-child(3) img{aspect-ratio:4/5}
+.j-item:nth-child(4){width:66%;margin-left:auto}.j-item:nth-child(4) img{aspect-ratio:3/4}
+.j-item:nth-child(5){width:92%}.j-item:nth-child(5) img{aspect-ratio:3/2.2}
+.j-item p{font:300 italic 1.15rem/1.4 var(--f);margin-top:14px;color:var(--moss)}
+.j-item p span{font:400 normal 14px/1 var(--k);color:var(--sage-dk);margin-left:8px;letter-spacing:.06em}
+@media (max-width:860px){.j-grid{grid-template-columns:1fr}.j-side{position:static}.j-now{display:none}.j-item:nth-child(n){width:100%}.j-list{gap:44px}}
+
+/* seasons */
+.seasons{padding:clamp(80px,10vw,140px) 0}
+.s-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(30px,6vw,90px);align-items:start}
+.seasons h2{font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.02;margin-bottom:34px}
+.s-row{border-top:1px solid rgba(51,64,46,.25)}
+.s-row:last-child{border-bottom:1px solid rgba(51,64,46,.25)}
+.s-row button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;padding:24px 0;box-sizing:border-box}
+.s-row button:focus-visible{outline:2px solid var(--clay-dk);outline-offset:2px}
+.s-row h3{font:300 clamp(2rem,3.6vw,3.2rem)/1 var(--f);font-variation-settings:"SOFT" 100;transition:color .3s,font-style .3s}
+.s-row .plus{width:40px;height:40px;border-radius:50%;border:1px solid rgba(51,64,46,.35);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
+.s-row.on h3{font-style:italic;color:var(--clay-dk)}
+.s-row.on .plus{transform:rotate(45deg);background:var(--sage-2)}
+.s-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.s-row.on .s-body{grid-template-rows:1fr}
+.s-body > div{overflow:hidden}
+.s-body p{color:var(--muted);max-width:46ch}
+.s-body ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
+.s-body li{font-size:14px;padding:7px 12px;background:var(--oat);border-radius:999px}
+.s-img{position:sticky;top:40px;aspect-ratio:4/5;border-radius:var(--leaf);overflow:hidden;background:var(--sage-2)}
+.s-img img,.s-img .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease)}
+.s-img .show{opacity:1}
+.s-img .ph{display:grid;place-items:center;text-align:center;background:var(--sage);padding:30px}
+.s-img .ph b{display:block;font:300 italic 2rem/1.15 var(--f);font-variation-settings:"SOFT" 100}
+.s-img .ph small{display:block;font:500 12px/1.5 var(--k);letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+@media (max-width:860px){.s-grid{grid-template-columns:1fr}.s-img{position:relative;top:0;order:-1;aspect-ratio:4/3.4}}
+
+/* materials */
+.materials{padding:clamp(70px,9vw,120px) 0;background:var(--oat)}
+.m-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.m-head h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.05}
+.m-head p{max-width:40ch;color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,26px)}
+.sw figure{aspect-ratio:1;border-radius:50% 50% 50% 8px;overflow:hidden}
+.sw:nth-child(even) figure{border-radius:50% 50% 8px 50%}
+.sw img{width:100%;height:100%;object-fit:cover;object-position:var(--o);transform-origin:var(--o);transform:scale(1.7);transition:transform 1.2s var(--ease)}
+.sw:hover img{transform:scale(1.9)}
+.sw b{display:block;font:300 1.4rem/1.2 var(--f);font-variation-settings:"SOFT" 100;margin-top:14px}
+.sw span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.swatches{grid-template-columns:repeat(2,1fr)}.sw:last-child{grid-column:span 2;width:50%;justify-self:center}}
+
+/* essay */
+.essay{padding:clamp(90px,12vw,170px) 0}
+.essay .col{max-width:720px;margin:0 auto}
+.essay h2{font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.04;text-align:center;margin-bottom:46px}
+.essay p{font:300 clamp(1.3rem,1.9vw,1.6rem)/1.6 var(--f);font-variation-settings:"SOFT" 100;margin-bottom:1.1em}
+.essay p em{color:var(--clay-dk)}
+.essay .rule{width:60px;height:1px;background:var(--clay);margin:46px auto 0}
+
+/* enquiry */
+.enquire{padding:clamp(80px,10vw,140px) 0;background:var(--sage-2)}
+.e-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,90px);align-items:start}
+.enquire h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1}
+.enquire .lede{color:var(--muted);margin:20px 0 34px;max-width:38ch}
+.ways a{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid rgba(51,64,46,.25);text-decoration:none}
+.ways a:last-child{border-bottom:1px solid rgba(51,64,46,.25)}
+.ways .ic{width:46px;height:46px;border-radius:50%;background:var(--linen);display:grid;place-items:center;color:var(--sage-dk);flex:none;transition:background .3s}
+.ways a:hover .ic{background:var(--white);color:var(--clay-dk)}
+.ways b{display:block;font:400 1.25rem/1.2 var(--f);font-variation-settings:"SOFT" 100}
+.ways small{color:var(--muted);font-size:14px}
+.ecard{background:var(--white);border-radius:4px 90px 4px 90px;padding:clamp(28px,4.4vw,60px)}
+.ecard form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl.full{grid-column:1/-1}
+.fl label{font:500 13px/1 var(--k);letter-spacing:.06em;color:var(--sage-dk)}
+.fl input,.fl select,.fl textarea{font:400 17px/1.4 var(--k);color:var(--moss);background:transparent;border:0;border-bottom:1px solid rgba(51,64,46,.35);padding:10px 0;outline:none;border-radius:0;width:100%}
+.fl select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2333402e' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 2px center}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--clay-dk)}
+.fl input::placeholder,.fl textarea::placeholder{color:#868b7d}
+.fl textarea{min-height:100px;resize:vertical}
+.esend{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.esend button{border:0;cursor:pointer}
+.esend output{font-size:15px;color:var(--muted)}
+@media (max-width:860px){.e-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.ecard form{grid-template-columns:1fr}}
+
+footer{background:var(--moss);color:var(--linen);padding:70px 0 110px}
+.ft{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+.ft .tile{background:var(--linen);border-radius:4px 50px 4px 50px;padding:16px 22px}
+.ft .tile img{height:100px;mix-blend-mode:multiply}
+.ft p{color:#cfd3c6;font-size:15px;max-width:44ch}
+.ft nav{display:flex;flex-direction:column;gap:6px;text-align:right}
+.ft nav a{text-decoration:none}
+.ft nav a:hover{color:var(--sage)}
+@media (max-width:760px){.ft{grid-template-columns:1fr}.ft nav{text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 9.2c.2 2.6 2.2 4.7 4.8 5l1-1.3-1.6-.9-.8.6a3.6 3.6 0 0 1-1.9-1.9l.6-.8-.9-1.6Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h10"/></symbol>
+</svg>
+
+<header class="hdr" id="top">
+  <a class="logo" href="#top" aria-label="Houzz of Dazzle home"><img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor"></a>
+  <div class="r">
+    <a class="enq" href="#enquire">Enquire</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="ov">Menu <svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="close">Close</button>
+  <nav><a href="#gathered">Gathered work</a><a href="#seasons">Occasions</a><a href="#materials">Materials</a><a href="#essay">How we work</a><a href="#enquire">Enquire</a></nav>
+  <figure><img src="../assets/photos/DU4vSsCjR9d-sm.jpg" alt="" loading="lazy"></figure>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="f">Styling that grows from <em>one good idea.</em></h1>
+        <p>Houzz of Dazzle creates natural, considered rooms for weddings, private celebrations and corporate events: florals, tables and backdrops that feel as if they've always belonged there.</p>
+        <div class="ctas"><a class="btn" href="#enquire">Start a conversation <svg class="icon"><use href="#i-arrow"/></svg></a><a class="tlink" href="#gathered">See recent rooms</a></div>
+        <div class="occ-links" aria-label="Occasions"><a href="#seasons" data-s="0">Weddings</a><a href="#seasons" data-s="1">Private celebrations</a><a href="#seasons" data-s="2">Corporate events</a></div>
+      </div>
+      <div class="hero-art">
+        <figure class="big"><img src="../assets/photos/DU4tXeHDYq8.jpg" alt="A gold candelabra wound with mauve roses and trailing vines above a long wedding table." fetchpriority="high"></figure>
+        <figure class="small"><img src="../assets/photos/DVhcg2tkQbF-sm.jpg" alt="White and blue florals behind a menu card at a milestone birthday dinner."></figure>
+        <figcaption>Vines on gold at a wedding; florals and menus at a milestone birthday.</figcaption>
+      </div>
+    </div>
+  </section>
+
+  <section class="journal" id="gathered">
+    <div class="wrap j-grid">
+      <div class="j-side">
+        <h2 class="f">Gathered from <em>recent rooms</em></h2>
+        <p>A slow walk through details from weddings and birthdays we've styled. Corporate work will join these pages soon.</p>
+        <div class="j-now" aria-live="polite"><small>Now looking at</small><b id="jn-t">Candelabra &amp; roses</b><span id="jn-c">Wedding reception</span></div>
+      </div>
+      <div class="j-list">
+        <div class="j-item" data-t="Candelabra &amp; roses" data-c="Wedding reception"><figure><img src="../assets/photos/DU4vSsCjR9d.jpg" alt="Round table with tall gold candelabra wrapped in white roses and greenery, under pink light." loading="lazy"></figure><p>Candelabra &amp; roses <span>Wedding</span></p></div>
+        <div class="j-item" data-t="A long table in navy &amp; gold" data-c="Milestone birthday"><figure><img src="../assets/photos/DVhicf9jOyG-sm.jpg" alt="Overhead view of a long table with white florals, gold chargers and navy napkins." loading="lazy"></figure><p>A long table in navy &amp; gold <span>Milestone birthday</span></p></div>
+        <div class="j-item" data-t="Storybook clouds" data-c="Birthday"><figure><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="Cloud-shaped sign and teddy bear above a toile arch with giraffes." loading="lazy" style="object-position:50% 30%"></figure><p>Storybook clouds <span>Birthday</span></p></div>
+        <div class="j-item" data-t="Table seven" data-c="Wedding reception"><figure><img src="../assets/photos/DU4uQ1mDXqm-sm.jpg" alt="Gold charger with floral menu and lilac napkin beside a gold table number." loading="lazy"></figure><p>Table seven <span>Wedding</span></p></div>
+        <div class="j-item" data-t="The velvet lounge" data-c="Milestone birthday"><figure><img src="../assets/photos/DVheWRlEa0f.jpg" alt="Cream bouclé sofa with monogram cushion before cobalt velvet and florals." loading="lazy" style="object-position:50% 70%"></figure><p>The velvet lounge <span>Milestone birthday</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seasons" id="seasons">
+    <div class="wrap s-grid">
+      <div>
+        <h2 class="f">Every kind of <em>gathering</em></h2>
+        <div class="s-list">
+          <div class="s-row on"><button aria-expanded="true"><h3>Weddings</h3><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button><div class="s-body"><div><p>Ceremony backdrops, reception rooms and the welcome that greets your guests, all grown from the flowers and colours you love.</p><ul><li>Stages &amp; arches</li><li>Floral centrepieces</li><li>Welcome displays</li><li>Place settings</li></ul></div></div></div>
+          <div class="s-row"><button aria-expanded="false"><h3>Private celebrations</h3><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button><div class="s-body"><div><p>Milestone birthdays, first birthdays, showers and anniversaries, gathered around the person at the heart of the day.</p><ul><li>Themed backdrops</li><li>Lounges</li><li>Cake tables</li><li>Personalised signage</li></ul></div></div></div>
+          <div class="s-row"><button aria-expanded="false"><h3>Corporate events</h3><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></button><div class="s-body"><div><p>Launches, galas, conferences and team celebrations with a calm, natural warmth that still reflects your brand.</p><ul><li>Brand-led palettes</li><li>Dinner tables</li><li>Reception areas</li><li>Stage dressing</li></ul></div></div></div>
+        </div>
+      </div>
+      <div class="s-img" aria-hidden="true">
+        <img class="show" src="../assets/photos/DU4th4YDcgv-sm.jpg" alt="" loading="lazy">
+        <img src="../assets/photos/DVhjUTAjNRK-sm.jpg" alt="" loading="lazy" style="object-position:75% 60%">
+        <div class="ph"><div><b>Corporate photography to be added</b><small>Image placeholder</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="materials" id="materials">
+    <div class="wrap">
+      <div class="m-head"><h2 class="f">The materials <em>we reach for</em></h2><p>Texture does as much as colour. These are the surfaces that keep turning up in our rooms.</p></div>
+      <div class="swatches">
+        <div class="sw"><figure><img src="../assets/photos/DVhjUTAjNRK-sm.jpg" alt="Close-up of crushed blue velvet." loading="lazy" style="--o:15% 45%"></figure><b>Velvet</b><span>Backdrops with depth</span></div>
+        <div class="sw"><figure><img src="../assets/photos/DVhcoK1EX6w-sm.jpg" alt="Close-up of a gold filigree charger." loading="lazy" style="--o:30% 92%"></figure><b>Gilt</b><span>Chargers &amp; candelabra</span></div>
+        <div class="sw"><figure><img src="../assets/photos/swatch-bloom.jpg" alt="Close-up of lilac roses, peach blossom and white flowers." loading="lazy" style="--o:50% 50%;transform:none"></figure><b>Bloom</b><span>Roses &amp; blossom</span></div>
+        <div class="sw"><figure><img src="../assets/photos/DU4uQ1mDXqm-sm.jpg" alt="Close-up of a lilac linen napkin." loading="lazy" style="--o:50% 98%"></figure><b>Linen</b><span>Napkins &amp; cloths</span></div>
+        <div class="sw"><figure><img src="../assets/photos/DU4tXeHDYq8-sm.jpg" alt="Close-up of candles in glass sleeves." loading="lazy" style="--o:40% 8%"></figure><b>Candlelight</b><span>Glass &amp; flame</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="essay" id="essay">
+    <div class="wrap col">
+      <h2 class="f">How a room <em>takes root</em></h2>
+      <p>It starts with a conversation: about the occasion, the people coming and the space you've chosen. We want to understand what the day means before we think about what it looks like.</p>
+      <p>From there, we gather a palette. Sometimes it's <em>lilac and peach</em>, sometimes <em>cobalt and gold</em>, sometimes your brand's own colours. Then we choose florals, linens and backdrops that sit naturally together.</p>
+      <p>On the day, we arrive ahead of everyone else and build the room piece by piece, so that by the time the doors open, it simply feels ready.</p>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="wrap e-grid">
+      <div>
+        <h2 class="f">Let's plant the <em>first idea</em></h2>
+        <p class="lede">Share a few details, or reach us whichever way feels easiest.</p>
+        <div class="ways">
+          <a href="#" data-ph><span class="ic"><svg class="icon"><use href="#i-wa"/></svg></span><span><b>WhatsApp</b><small>Send us a message</small></span></a>
+          <a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener"><span class="ic"><svg class="icon"><use href="#i-ig"/></svg></span><span><b>Instagram</b><small>DM @houzzofdazzle</small></span></a>
+          <a href="#" data-ph><span class="ic"><svg class="icon"><use href="#i-cal"/></svg></span><span><b>Book a consultation</b><small>Choose a time to talk</small></span></a>
+        </div>
+      </div>
+      <div class="ecard">
+        <form id="enq" novalidate>
+          <div class="fl"><label for="n">Name</label><input id="n" autocomplete="name" placeholder="Your name"></div>
+          <div class="fl"><label for="e">Email</label><input id="e" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="fl"><label for="t">Occasion</label><select id="t"><option>Wedding</option><option>Private celebration</option><option>Corporate event</option><option>Something else</option></select></div>
+          <div class="fl"><label for="d">Date</label><input id="d" type="date"></div>
+          <div class="fl full"><label for="m">What are you imagining?</label><textarea id="m" placeholder="Flowers, colours, the venue, the feeling"></textarea></div>
+          <div class="esend"><button class="btn" type="submit">Send enquiry</button><output aria-live="polite"></output></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <a class="tile" href="#top" aria-label="Back to top"><img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor"></a>
+    <p>Event styling &amp; decor for weddings, private celebrations and corporate events. Photography from @houzzofdazzle. © 2026 Houzz of Dazzle.</p>
+    <nav aria-label="Footer"><a href="#gathered">Gathered work</a><a href="#seasons">Occasions</a><a href="#enquire">Enquire</a><a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener">Instagram</a></nav>
+  </div>
+</footer>
+
+<script>
+const ov=document.getElementById('ov'),mb=document.querySelector('.menu-btn');
+const setO=o=>{ov.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setO(true));
+ov.querySelector('.close').addEventListener('click',()=>setO(false));
+ov.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setO(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setO(false)});
+// occasions accordion + image swap
+const rows=[...document.querySelectorAll('.s-row')],layers=[...document.querySelectorAll('.s-img > *')];
+const setS=i=>{rows.forEach((r,j)=>{r.classList.toggle('on',j===i);r.querySelector('button').setAttribute('aria-expanded',j===i)});layers.forEach((l,j)=>l.classList.toggle('show',j===i))};
+rows.forEach((r,i)=>{r.querySelector('button').addEventListener('click',()=>setS(i));r.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&setS(i))});
+document.querySelectorAll('.occ-links a').forEach(a=>a.addEventListener('click',()=>setS(+a.dataset.s)));
+// journal "now looking at"
+const jt=document.getElementById('jn-t'),jc=document.getElementById('jn-c');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){jt.innerHTML=e.target.dataset.t;jc.textContent=e.target.dataset.c}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.j-item').forEach(el=>io.observe(el));
+document.getElementById('enq').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('output').textContent='Design preview: enquiries are not sent yet.'});
+document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.querySelector('small').textContent='Link to be connected'}));
+</script>
+<script src="../assets/review-bar.js" defer></script>
+</body>
+</html>

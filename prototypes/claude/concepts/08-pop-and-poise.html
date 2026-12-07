@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houzz of Dazzle — Event Styling &amp; Decor</title>
+<meta name="description" content="Joyful, polished event styling for birthdays, weddings and corporate events.">
+<link rel="icon" href="../assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff7ea; --white:#fff; --ink:#1a1840; --ink-2:#4a4870;
+  --cobalt:#2747d8; --butter:#ffc94a; --lilac:#b9a2f0; --peach:#ffb08a; --powder:#a9ccf2; --pink:#ffc6d9;
+  --d:"Fredoka", "Segoe UI", sans-serif; --b:"Figtree", "Segoe UI", sans-serif;
+  --wrap:1280px; --gut:clamp(16px,3.6vw,44px);
+  --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--cobalt) var(--cream)}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--butter);color:var(--ink)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:10px}
+.wrap{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto}
+.d{font-family:var(--d);letter-spacing:-.02em}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--d);letter-spacing:.01em;text-decoration:none;padding:16px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .35s var(--spring),box-shadow .3s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.y{background:var(--butter);color:var(--ink);box-shadow:0 8px 0 -2px #e0a91f}
+.btn.b{background:var(--cobalt);color:#fff;box-shadow:0 8px 0 -2px #1a33a8}
+.btn.w{background:#fff;color:var(--ink)}
+
+/* header */
+.hdr{position:sticky;top:12px;z-index:40;padding:0 var(--gut)}
+.bar{max-width:1240px;margin:0 auto;background:var(--white);border-radius:999px;box-shadow:0 12px 30px -14px rgba(26,24,64,.3);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px}
+.bar .logo img{height:50px;mix-blend-mode:multiply}
+.bar nav{display:flex;gap:4px}
+.bar nav a{font:600 16px/1 var(--d);text-decoration:none;padding:12px 16px;border-radius:999px;transition:background .2s}
+.bar nav a:nth-child(1):hover{background:var(--butter)}
+.bar nav a:nth-child(2):hover{background:var(--lilac)}
+.bar nav a:nth-child(3):hover{background:var(--powder)}
+.bar nav a:nth-child(4):hover{background:var(--peach)}
+.bar .mb{display:none;width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;border:0;place-items:center;cursor:pointer}
+.drop{display:none}
+@media (max-width:900px){
+  .bar nav,.bar .btn{display:none}
+  .bar .mb{display:grid}
+  .bar .logo img{height:42px}
+  .drop{display:block;max-width:1240px;margin:8px auto 0;background:#fff;border-radius:28px;box-shadow:0 18px 40px -16px rgba(26,24,64,.35);padding:10px;transform-origin:top right;transform:scale(.6);opacity:0;visibility:hidden;transition:transform .4s var(--spring),opacity .25s,visibility .25s}
+  .drop.open{transform:none;opacity:1;visibility:visible}
+  .drop a{display:flex;align-items:center;gap:12px;font:600 20px/1 var(--d);text-decoration:none;padding:16px 14px;border-radius:18px}
+  .drop a i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+  .drop a:hover{background:var(--cream)}
+}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,80px) 0 clamp(50px,7vw,90px);text-align:center;position:relative}
+.hero h1{font-size:clamp(3.2rem,8.4vw,8.2rem);line-height:.95;font-weight:700}
+.hero h1 .m{color:var(--cobalt);position:relative;display:inline-block}
+.hero h1 .m svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.28em;color:var(--butter)}
+.hero p{max-width:50ch;margin:26px auto 30px;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.field{position:relative;height:clamp(460px,46vw,640px);margin-top:clamp(30px,5vw,60px)}
+.bl{position:absolute;text-decoration:none;display:flex;flex-direction:column;align-items:center;animation:bob var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) * -1))}}
+.ball{width:var(--s);aspect-ratio:1/1.08;border-radius:50% 50% 48% 48%/52% 52% 48% 48%;overflow:hidden;position:relative;border:7px solid var(--c);background:var(--c);box-shadow:0 22px 40px -18px rgba(26,24,64,.45);transition:transform .45s var(--spring)}
+.bl:hover .ball{transform:scale(1.06)}
+.ball img{width:100%;height:100%;object-fit:cover}
+.ball::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(40% 30% at 30% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);pointer-events:none}
+.knot{width:16px;height:12px;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);margin-top:-2px}
+.string{width:2px;height:var(--h,70px);background:repeating-linear-gradient(transparent 0 0);border-left:2px solid rgba(26,24,64,.35);border-radius:2px}
+.tag{font:600 15px/1 var(--d);background:var(--white);padding:10px 16px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(26,24,64,.4);white-space:nowrap}
+.ball .brand{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:16%}
+.ball .brand b{font:700 clamp(1.1rem,1.8vw,1.5rem)/1.05 var(--d);display:block}
+.ball .brand small{display:block;font:600 12px/1.3 var(--b);margin-top:6px;opacity:.9}
+.dotb{position:absolute;width:var(--s);aspect-ratio:1/1.1;border-radius:50%;background:radial-gradient(40% 30% at 32% 25%,rgba(255,255,255,.6),transparent 70%),var(--c);animation:bob var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@media (max-width:760px){
+  .field{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;padding:0 4px}
+  .bl{position:static}
+  .ball{width:min(40vw,170px)!important}
+  .string{height:28px!important}
+  .dotb{display:none}
+}
+
+/* bento */
+.work{padding:clamp(70px,9vw,120px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.sh h2{font-size:clamp(2.6rem,5.4vw,5rem);line-height:.98;font-weight:700}
+.sh p{max-width:40ch;color:var(--ink-2)}
+.bento{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(180px,17vw,250px);gap:16px}
+.tile{position:relative;border-radius:26px;overflow:hidden;background:var(--white);transition:transform .45s var(--spring)}
+.tile:hover{transform:translateY(-5px) rotate(-.4deg)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .chip{position:absolute;left:14px;top:14px;font:600 13px/1 var(--d);padding:9px 13px;border-radius:999px;background:var(--c)}
+.tile .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;font:600 17px/1.2 var(--d)}
+.tile .cap small{display:block;font:500 13px/1.4 var(--b);color:var(--ink-2);margin-top:2px}
+.t-a{grid-column:span 2;grid-row:span 2}
+.t-b{grid-row:span 2}
+.t-f{grid-column:span 2}
+.tile.corp{background:var(--cobalt);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.corp h3{font:700 1.8rem/1 var(--d)}
+.tile.corp p{font-size:15px;opacity:.92}
+.tile.corp .chip{position:static;align-self:flex-start;color:var(--ink)}
+.tile.corp .rings{position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;border:18px solid rgba(255,255,255,.15);box-shadow:0 0 0 22px rgba(255,201,74,.25)}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.t-a{grid-column:span 2}.t-f{grid-column:span 2}}
+
+/* ticker */
+.tick-wrap{overflow:hidden;padding:30px 0}
+.ticker{background:var(--butter);padding:22px 0;overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.5deg);width:calc(100% + 60px);margin-left:-30px}
+.ticker .track{display:flex;gap:28px;width:max-content;animation:roll 28s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:28px;font:700 clamp(1.6rem,3vw,2.6rem)/1 var(--d);white-space:nowrap}
+.ticker svg{width:28px;height:28px;color:var(--cobalt)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* vibes */
+.vibes{padding:clamp(80px,10vw,130px) 0}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vibe{border-radius:30px;padding:16px 16px 26px;background:var(--bg);transition:transform .45s var(--spring)}
+.vibe:hover{transform:translateY(-6px)}
+.vibe figure{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.4)}
+.vibe img{width:100%;height:100%;object-fit:cover}
+.vibe h3{font:700 1.9rem/1 var(--d);margin:22px 8px 8px}
+.vibe p{margin:0 8px;color:var(--ink);opacity:.85;font-size:16px}
+.vibe .dots{display:flex;gap:8px;margin:16px 8px 0}
+.vibe .dots i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(26,24,64,.12)}
+.vibe .dots i.dash{background:transparent;border:2px dashed var(--ink);box-shadow:none}
+.vibe .brandph{height:100%;display:grid;place-items:center;text-align:center;font:600 15px/1.4 var(--d);padding:20px;border:2px dashed rgba(26,24,64,.4);border-radius:20px}
+@media (max-width:900px){.v-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{padding:0 0 clamp(80px,10vw,130px)}
+.f-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(30px,5vw,70px)}
+.faq h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:.98;font-weight:700}
+.faq h2 + p{margin-top:16px;color:var(--ink-2)}
+details{background:var(--white);border-radius:22px;margin-bottom:12px;transition:background .3s}
+details[open]{background:var(--powder)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font:600 clamp(1.1rem,1.6vw,1.35rem)/1.25 var(--d)}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:38px;height:38px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none;transition:transform .4s var(--spring)}
+details[open] summary .pm{transform:rotate(45deg);background:#fff}
+details p{padding:0 24px 22px;max-width:60ch;color:var(--ink)}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr}}
+
+/* enquiry */
+.enquire{padding:0 var(--gut) clamp(80px,10vw,130px)}
+.panel{max-width:1280px;margin:0 auto;background:var(--cobalt);color:#fff;border-radius:44px;padding:clamp(28px,5vw,70px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,60px);position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;width:280px;height:300px;border-radius:50%;background:radial-gradient(40% 30% at 32% 25%,rgba(255,255,255,.4),transparent 70%),var(--butter);right:-90px;top:-110px;opacity:.95}
+.panel > *{position:relative}
+.panel h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:.98;font-weight:700}
+.panel .lede{font-size:18px;opacity:.92;margin:18px 0 28px;max-width:34ch}
+.chans{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.chans a{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:999px;padding:12px 20px 12px 12px;text-decoration:none;transition:background .3s,transform .35s var(--spring)}
+.chans a:hover{background:rgba(255,255,255,.18);transform:translateX(4px)}
+.chans .ic{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--cobalt);display:grid;place-items:center}
+.chans b{font:600 17px/1.1 var(--d);display:block}
+.chans small{font-size:14px}
+.slots{margin-top:22px}
+.slots p{font:600 14px/1 var(--d);margin-bottom:10px;opacity:.9}
+.slots div{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{font:600 14px/1 var(--d);background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 14px;cursor:pointer}
+.slots button[aria-pressed=true]{background:#fff;color:var(--cobalt);border-color:#fff}
+.fcard{background:#fff;color:var(--ink);border-radius:30px;padding:clamp(20px,3vw,36px)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.types button{font:600 16px/1.1 var(--d);background:var(--cream);color:var(--ink);border:2px solid transparent;border-radius:18px;padding:16px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:border-color .2s,transform .35s var(--spring)}
+.types button i{width:26px;height:26px;border-radius:50%;background:var(--c)}
+.types button[aria-pressed=true]{border-color:var(--ink);transform:translateY(-3px)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fi{display:flex;flex-direction:column;gap:6px}
+.fi label{font:600 14px/1 var(--d)}
+.fi input,.fi textarea{font:400 16px/1.4 var(--b);color:var(--ink);border:2px solid #e3dfd3;background:#fff;border-radius:16px;padding:13px 14px;outline:none;width:100%}
+.fi input:focus,.fi textarea:focus{border-color:var(--cobalt)}
+.fi input::placeholder,.fi textarea::placeholder{color:#8a88a3}
+.fi textarea{min-height:100px;resize:vertical}
+.fsend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.fsend output{font-size:15px;color:var(--ink-2)}
+@media (max-width:900px){.panel{grid-template-columns:1fr}}
+@media (max-width:520px){.g2{grid-template-columns:1fr}.types{grid-template-columns:1fr}.types button{flex-direction:row;justify-content:flex-start;padding:14px}}
+
+footer{padding:40px 16px 110px;text-align:center;position:relative}
+footer img{height:110px;margin:0 auto;mix-blend-mode:multiply}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+footer nav a{font:600 15px/1 var(--d);text-decoration:none;padding:10px 14px;border-radius:999px;background:#fff}
+footer nav a:hover{background:var(--butter)}
+footer small{color:var(--ink-2);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+section[id]{scroll-margin-top:64px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 9.2c.2 2.6 2.2 4.7 4.8 5l1-1.3-1.6-.9-.8.6a3.6 3.6 0 0 1-1.9-1.9l.6-.8-.9-1.6Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 4.8 2.6 7.4 8 8.6v.8c-5.4 1.2-7.4 3.8-8 8.6h-.8c-.6-4.8-2.6-7.4-8-8.6v-.8c5.4-1.2 7.4-3.8 8-8.6z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<header class="hdr" id="top">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Houzz of Dazzle home"><img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor"></a>
+    <nav aria-label="Main"><a href="#work">Our work</a><a href="#vibes">Styles</a><a href="#faq">FAQ</a><a href="#enquire">Contact</a></nav>
+    <a class="btn y" href="#enquire">Plan an event</a>
+    <button class="mb" aria-label="Open menu" aria-expanded="false" aria-controls="drop"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="drop" id="drop">
+    <a href="#work"><i style="--c:var(--butter)"></i>Our work</a><a href="#vibes"><i style="--c:var(--lilac)"></i>Styles</a><a href="#faq"><i style="--c:var(--powder)"></i>FAQ</a><a href="#enquire"><i style="--c:var(--peach)"></i>Plan an event</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="d">Let's make it a <span class="m">moment.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 30 2, 50 18, 80 9 S 130 3, 160 11 S 190 14, 197 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+      <p>Bright ideas, beautifully finished. Houzz of Dazzle styles birthdays, weddings and corporate events with colour, character and serious attention to detail.</p>
+      <div class="ctas"><a class="btn y" href="#enquire">Plan an event</a><a class="btn w" href="#work">See the fun stuff</a></div>
+      <div class="field" aria-label="Occasions we style">
+        <span class="dotb" style="--s:46px;--c:var(--pink);left:4%;top:8%;--t:7s"></span>
+        <span class="dotb" style="--s:30px;--c:var(--powder);left:30%;top:2%;--t:5.5s;--dl:-2s"></span>
+        <span class="dotb" style="--s:38px;--c:var(--butter);right:30%;top:66%;--t:6.5s;--dl:-1s"></span>
+        <span class="dotb" style="--s:54px;--c:var(--lilac);right:3%;top:58%;--t:8s;--dl:-3s"></span>
+        <a class="bl" href="#work" style="left:6%;top:16%;--c:var(--butter);--t:6.2s;--r:-3deg"><span class="ball" style="--s:clamp(160px,17vw,250px)"><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="Cloud-themed birthday sign with teddy bear." style="object-position:50% 25%"></span><span class="knot"></span><span class="string" style="--h:60px"></span><span class="tag">Birthdays</span></a>
+        <a class="bl" href="#work" style="left:27%;top:0;--c:var(--lilac);--t:7s;--r:2deg;--dl:-1.5s"><span class="ball" style="--s:clamp(190px,21vw,300px)"><img src="../assets/photos/DU4vqBpDROA-sm.jpg" alt="Wedding stage with sparklers and lavender light." style="object-position:50% 45%"></span><span class="knot"></span><span class="string" style="--h:44px"></span><span class="tag">Weddings</span></a>
+        <a class="bl" href="#work" style="right:25%;top:4%;--c:var(--cobalt);--t:6.6s;--r:-2deg;--dl:-3s"><span class="ball" style="--s:clamp(180px,20vw,280px)"><span class="brand"><span><b>Your brand, ballooned</b><small>Corporate photos coming soon</small></span></span></span><span class="knot"></span><span class="string" style="--h:52px"></span><span class="tag">Corporate</span></a>
+        <a class="bl" href="#work" style="right:6%;top:14%;--c:var(--peach);--t:5.8s;--r:3deg;--dl:-.8s"><span class="ball" style="--s:clamp(160px,17vw,250px)"><img src="../assets/photos/DVhdXhCkaIM-sm.jpg" alt="Blue and white milestone birthday cake with gold pearls." style="object-position:38% 50%"></span><span class="knot"></span><span class="string" style="--h:66px"></span><span class="tag">Milestones</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="sh"><h2 class="d">Recent party pieces</h2><p>Real rooms from recent celebrations. Every one starts with a colour story and ends with a room people want to photograph.</p></div>
+      <div class="bento">
+        <article class="tile t-a"><img src="../assets/photos/DVhicf9jOyG.jpg" alt="Long birthday table with gold chargers, navy napkins and gold candelabra." loading="lazy"><span class="chip" style="--c:var(--butter)">Milestone birthday</span><div class="cap">The long table<small>Navy, gold and a lot of sparkle</small></div></article>
+        <article class="tile t-b"><img src="../assets/photos/DU4th4YDcgv-sm.jpg" alt="Wedding stage with crossing lavender light beams." loading="lazy"><span class="chip" style="--c:var(--lilac)">Wedding</span><div class="cap">Light-show stage</div></article>
+        <article class="tile"><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="Cloud birthday sign with teddy bear." loading="lazy" style="object-position:50% 20%"><span class="chip" style="--c:var(--powder)">Birthday</span></article>
+        <article class="tile corp"><span class="rings" aria-hidden="true"></span><span class="chip" style="--c:var(--butter)">Corporate</span><div><h3>Launches, galas &amp; team parties</h3><p>Corporate photos coming soon.</p></div></article>
+        <article class="tile"><img src="../assets/photos/DU4uQ1mDXqm-sm.jpg" alt="Wedding place setting with lilac napkin." loading="lazy"><span class="chip" style="--c:var(--lilac)">Wedding</span></article>
+        <article class="tile t-f"><img src="../assets/photos/DVhdXhCkaIM.jpg" alt="Birthday cake with gold pearls beside a cream sofa." loading="lazy"><span class="chip" style="--c:var(--peach)">Milestone birthday</span><div class="cap">The cake moment<small>Cobalt panels, gold pearls</small></div></article>
+        <article class="tile"><img src="../assets/photos/DU4tXeHDYq8-sm.jpg" alt="Gold candelabra with mauve roses." loading="lazy"><span class="chip" style="--c:var(--lilac)">Wedding</span></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="tick-wrap"><div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Backdrops <svg><use href="#i-spark"/></svg> Tablescapes <svg><use href="#i-spark"/></svg> Florals <svg><use href="#i-spark"/></svg> Lounges <svg><use href="#i-spark"/></svg> Signage <svg><use href="#i-spark"/></svg> Draping <svg><use href="#i-spark"/></svg></span>
+      <span>Backdrops <svg><use href="#i-spark"/></svg> Tablescapes <svg><use href="#i-spark"/></svg> Florals <svg><use href="#i-spark"/></svg> Lounges <svg><use href="#i-spark"/></svg> Signage <svg><use href="#i-spark"/></svg> Draping <svg><use href="#i-spark"/></svg></span>
+    </div>
+  </div></div>
+
+  <section class="vibes" id="vibes">
+    <div class="wrap">
+      <div class="sh"><h2 class="d">Pick your vibe</h2><p>Every event has a mood. Here are three we love, and we're always happy to invent a new one with you.</p></div>
+      <div class="v-grid">
+        <article class="vibe" style="--bg:var(--powder)"><figure><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="Soft blue cloud-themed birthday backdrop." loading="lazy" style="object-position:50% 70%"></figure><h3>Soft &amp; dreamy</h3><p>Powder blues, creams and storybook details. Lovely for first birthdays and showers.</p><div class="dots"><i style="--c:#a9ccf2"></i><i style="--c:#f3ead6"></i><i style="--c:#fff"></i><i style="--c:#b98a5e"></i></div></article>
+        <article class="vibe" style="--bg:var(--butter)"><figure><img src="../assets/photos/DVhcoK1EX6w-sm.jpg" alt="Gold charger with cobalt napkin." loading="lazy"></figure><h3>Bold &amp; glam</h3><p>Cobalt velvet, gold filigree and crystal. Made for milestones and big nights.</p><div class="dots"><i style="--c:#2747d8"></i><i style="--c:#1b2a5e"></i><i style="--c:#e0ae2e"></i><i style="--c:#fff"></i></div></article>
+        <article class="vibe" style="--bg:var(--lilac)"><figure><div class="brandph">Your brand colours here<br>Corporate photography to come</div></figure><h3>Brand-forward</h3><p>Your logo colours, turned into a room that feels like a celebration, not a trade show.</p><div class="dots"><i class="dash"></i><i class="dash"></i><i class="dash"></i><i class="dash"></i></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap f-grid">
+      <div><h2 class="d">Good questions</h2><p>A few things people often ask before getting in touch.</p></div>
+      <div>
+        <details open><summary>What kinds of events do you style?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Weddings, birthdays and private celebrations, from first birthdays to milestones, plus corporate events such as launches, galas and team parties.</p></details>
+        <details><summary>What should I include in my enquiry?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Your date, venue (if you have one), rough guest count and the occasion. Screenshots, colours or themes you love are a big help too.</p></details>
+        <details><summary>Can you work with our brand colours?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Yes. For corporate events, we build the room palette from your brand guidelines so the styling feels like you.</p></details>
+        <details><summary>How do I book a consultation?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Use the booking option below to request a time, or message us on WhatsApp or Instagram and we'll find one together.</p></details>
+        <details><summary>How early should I get in touch?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>As early as you can. More time means more room to source exactly what you have in mind.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="panel">
+      <div>
+        <h2 class="d">Let's get this party planned</h2>
+        <p class="lede">Tell us what you're celebrating. We'll come back with ideas.</p>
+        <div class="chans">
+          <a href="#" data-ph><span class="ic"><svg class="icon"><use href="#i-wa"/></svg></span><span><b>WhatsApp us</b><small>Fastest for quick questions</small></span></a>
+          <a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener"><span class="ic"><svg class="icon"><use href="#i-ig"/></svg></span><span><b>Slide into our DMs</b><small>@houzzofdazzle</small></span></a>
+          <a href="#" data-ph><span class="ic"><svg class="icon"><use href="#i-cal"/></svg></span><span><b>Book a consultation</b><small>Pick a time that suits you</small></span></a>
+        </div>
+        <div class="slots"><p>Preferred consultation time</p><div><button type="button" aria-pressed="true">Weekday evening</button><button type="button" aria-pressed="false">Saturday</button><button type="button" aria-pressed="false">Video call</button></div></div>
+      </div>
+      <form class="fcard" id="enq" novalidate>
+        <div class="types" role="group" aria-label="Type of event">
+          <button type="button" aria-pressed="true" style="--c:var(--butter)"><i></i>Celebration</button>
+          <button type="button" aria-pressed="false" style="--c:var(--lilac)"><i></i>Wedding</button>
+          <button type="button" aria-pressed="false" style="--c:var(--cobalt)"><i></i>Corporate</button>
+        </div>
+        <div class="g2"><div class="fi"><label for="n">Name</label><input id="n" autocomplete="name" placeholder="Your name"></div><div class="fi"><label for="e">Email</label><input id="e" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+        <div class="g2"><div class="fi"><label for="d">Date</label><input id="d" type="date"></div><div class="fi"><label for="g">Guests</label><input id="g" inputmode="numeric" placeholder="How many?"></div></div>
+        <div class="fi"><label for="m">Tell us the vibe</label><textarea id="m" placeholder="Theme, colours, venue, must-haves…"></textarea></div>
+        <div class="fsend"><button class="btn b" type="submit">Send it over <svg class="icon"><use href="#i-arrow"/></svg></button><output aria-live="polite"></output></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor">
+  <nav aria-label="Footer"><a href="#work">Our work</a><a href="#vibes">Styles</a><a href="#faq">FAQ</a><a href="#enquire">Contact</a><a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener">Instagram</a></nav>
+  <small>Photography from @houzzofdazzle. © 2026 Houzz of Dazzle.</small>
+</footer>
+
+<script>
+const drop=document.getElementById('drop'),mb=document.querySelector('.mb');
+mb.addEventListener('click',()=>{const o=!drop.classList.contains('open');drop.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)});
+drop.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{drop.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+const single=sel=>document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))));
+single('.types button');single('.slots button');
+document.getElementById('enq').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('output').textContent='Design preview: enquiries are not sent yet.'});
+document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.querySelector('small').textContent='Link to be connected'}));
+</script>
+<script src="../assets/review-bar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houzz of Dazzle — Landing Page Concepts</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --ink:#1c1b1f; --mute:#5f5c63; --hair:rgba(28,27,31,.14); --accent:#2747c9; --gold:#a8873f;
+  --d:"Spectral", Georgia, serif; --u:"Inter Tight", system-ui, sans-serif;
+  --gut:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--u);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+p,li,td{text-wrap:pretty}
+.wrap{width:min(100% - 2*var(--gut),1320px);margin-inline:auto}
+.k{font:600 12px/1.4 var(--u);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+code{font:500 14px/1.5 ui-monospace,Consolas,monospace;background:rgba(28,27,31,.06);padding:2px 6px;border-radius:4px}
+pre{font:500 14px/1.7 ui-monospace,Consolas,monospace;background:#1c1b1f;color:#f4f2ee;padding:16px 18px;border-radius:8px;overflow-x:auto;margin-top:12px}
+
+/* header */
+.top{padding:28px 0 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.top img{height:70px;mix-blend-mode:multiply}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.intro{padding:clamp(50px,8vw,110px) 0 clamp(40px,6vw,70px)}
+.intro .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,5vw,80px);align-items:end}
+.intro h1{font:300 clamp(2.6rem,5.4vw,5rem)/1.02 var(--d);letter-spacing:-.02em}
+.intro h1 em{font-style:italic}
+.intro p{color:var(--mute);max-width:52ch}
+.intro p + p{margin-top:12px}
+@media (max-width:860px){.intro .wrap{grid-template-columns:1fr}.top nav{display:none}}
+
+/* how */
+.how{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:30px 0}
+.how .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.how h2{font:500 1.15rem/1.3 var(--d);margin-bottom:8px}
+.how p,.how li{color:var(--mute);font-size:15px}
+.how ol{padding-left:18px}
+@media (max-width:960px){.how .wrap{grid-template-columns:1fr}}
+
+/* filter */
+.bar{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--hair)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:500 14px/1 var(--u);background:transparent;border:1px solid var(--hair);color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .count{font-size:14px;color:var(--mute)}
+.bar .count a{color:var(--ink);font-weight:500}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,2.6vw,36px);padding:clamp(30px,4vw,56px) 0}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#ddd9d2;text-decoration:none}
+.shot .dk{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.shot:hover .dk{transform:scale(1.025)}
+.shot .ph{position:absolute;right:16px;bottom:-18%;width:19%;border-radius:12px;border:3px solid #1c1b1f;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:bottom .6s cubic-bezier(.16,1,.3,1)}
+.shot:hover .ph{bottom:-8%}
+.shot .open{position:absolute;left:14px;top:14px;background:rgba(28,27,31,.82);color:#fff;font:500 13px/1 var(--u);padding:9px 12px;border-radius:999px;opacity:0;transition:opacity .3s}
+.shot:hover .open,.shot:focus-visible .open{opacity:1}
+.body{padding:24px clamp(20px,2.4vw,30px) 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hd h2{font:400 clamp(1.6rem,2.4vw,2.1rem)/1.1 var(--d);letter-spacing:-.01em}
+.hd h2 a{text-decoration:none}
+.hd h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.hd h2 small{display:block;font:500 13px/1.4 var(--u);color:var(--mute);margin-bottom:6px;letter-spacing:.04em}
+.fav{flex:none;background:none;border:1px solid var(--hair);border-radius:999px;padding:8px 12px;font:500 13px/1 var(--u);cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+.fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.fav[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fav[aria-pressed="true"] svg{fill:currentColor}
+.dir{font:italic 300 1.2rem/1.4 var(--d)}
+.why{color:var(--mute);font-size:15px}
+.sw{display:flex;gap:6px}
+.sw i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+dl.traits{display:grid;grid-template-columns:100px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--hair);padding-top:14px}
+dl.traits dt{color:var(--mute);font-weight:500}
+.picks{border-top:1px solid var(--hair);padding-top:14px;margin-top:auto}
+.picks p{font-size:13px;color:var(--mute);margin-bottom:8px}
+.picks div{display:flex;gap:6px;flex-wrap:wrap}
+.picks label{font:500 13px/1 var(--u);border:1px solid var(--hair);border-radius:6px;padding:8px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;user-select:none}
+.picks input{accent-color:var(--accent)}
+.picks label:has(input:checked){border-color:var(--accent);background:rgba(39,71,201,.07);color:var(--accent)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+/* compare */
+.sec{padding:clamp(60px,8vw,110px) 0;border-top:1px solid var(--hair)}
+.sec h2.t{font:300 clamp(2rem,3.6vw,3.2rem)/1.05 var(--d);letter-spacing:-.015em;margin-bottom:10px}
+.sec .sub{color:var(--mute);max-width:60ch;margin-bottom:34px}
+.tbl{overflow-x:auto;border:1px solid var(--hair);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--hair)}
+thead th{font:600 12px/1.4 var(--u);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:#faf9f7;position:sticky;top:0}
+tbody th{font:400 1.05rem/1.25 var(--d);white-space:nowrap}
+tbody th a{text-decoration:none}
+tbody th a:hover{text-decoration:underline}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody tr:hover{background:#fbfaf8}
+
+/* summary */
+.sum{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px)}
+.sum ol{list-style:none;border-top:1px solid var(--hair)}
+.sum li{padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.sum li b{font:400 1.1rem/1.3 var(--d)}
+.sum .empty{color:var(--mute);font-style:italic}
+.sum textarea{width:100%;min-height:120px;font:400 15px/1.6 var(--u);border:1px solid var(--hair);border-radius:8px;padding:12px;background:var(--card);color:var(--ink);resize:vertical}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btns button{font:500 14px/1 var(--u);border-radius:999px;padding:12px 18px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btns button.alt{background:transparent;color:var(--ink)}
+.btns output{align-self:center;font-size:14px;color:var(--mute)}
+@media (max-width:860px){.sum{grid-template-columns:1fr}}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 48px;list-style:none}
+.notes li{padding:16px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--mute)}
+.notes li b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+@media (max-width:860px){.notes{grid-template-columns:1fr}}
+footer{padding:40px 0 60px;border-top:1px solid var(--hair);color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor">
+    <nav aria-label="Index"><a href="#concepts">Concepts</a><a href="#compare">Compare</a><a href="#picks">Your picks</a><a href="#notes">Notes</a></nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h1>Ten directions for the <em>Houzz of Dazzle</em> website.</h1>
+    <div>
+      <p>Each concept is a complete, scrollable landing page built from the same photographs, logo and content: portfolio, the three kinds of occasion, the styling approach and an enquiry section. What changes is the personality: type, colour, layout, navigation and how the photography is shown.</p>
+      <p>Open each one, then shortlist the concepts you like and tick the elements worth keeping. Mixing elements across concepts is expected.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-label="How to view">
+  <div class="wrap">
+    <div>
+      <h2>Viewing</h2>
+      <p>Open this <code>index.html</code> file in Chrome, Edge, Safari or Firefox. Photos and the logo load from the local folder; fonts load from Google Fonts, so an internet connection is needed for the intended typography.</p>
+    </div>
+    <div>
+      <h2>Or run a local server</h2>
+      <p>From the <code>prototypes/claude</code> folder:</p>
+      <pre>python -m http.server 8080</pre>
+      <p style="margin-top:8px">Then visit <code>http://localhost:8080</code></p>
+    </div>
+    <div>
+      <h2>Moving between concepts</h2>
+      <ol><li>Every page has a small bar at the bottom left: previous, next, and back to this index.</li><li>The bar can be minimised; it is not part of the design.</li><li>Try each page on a phone as well as a desktop.</li></ol>
+    </div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Filter concepts">
+      <button aria-pressed="true" data-f="all">All ten</button>
+      <button aria-pressed="false" data-f="dark">Dark &amp; dramatic</button>
+      <button aria-pressed="false" data-f="light">Light &amp; editorial</button>
+      <button aria-pressed="false" data-f="colour">Colour &amp; warmth</button>
+      <button aria-pressed="false" data-f="fav">Shortlisted</button>
+    </div>
+    <span class="count"><span id="nfav">0</span> shortlisted · <a href="#picks">See your picks</a></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="grid" id="concepts" aria-label="Concepts"></section>
+</main>
+
+<section class="sec" id="compare">
+  <div class="wrap">
+    <h2 class="t">Side by side</h2>
+    <p class="sub">How each concept handles the same building blocks. Useful for spotting the elements you would like to combine.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Concept</th><th scope="col">Mood</th><th scope="col">Typography</th><th scope="col">Navigation</th><th scope="col">Hero</th><th scope="col">Portfolio</th><th scope="col">Approach</th><th scope="col">Enquiry</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="picks">
+  <div class="wrap">
+    <h2 class="t">Your picks</h2>
+    <p class="sub">Shortlists and ticked elements are saved in this browser only. Copy them into an email or message to share with the team.</p>
+    <div class="sum">
+      <div><ol id="sum"><li class="empty">Nothing picked yet. Use “Shortlist” and the element ticks on each concept.</li></ol></div>
+      <div>
+        <label class="k" for="notes" style="display:block;margin-bottom:8px">Notes for the team</label>
+        <textarea id="notes" placeholder="e.g. Curtain Call hero with The Detail's enquiry form; Colour Story palette"></textarea>
+        <div class="btns"><button type="button" id="copy">Copy picks &amp; notes</button><button type="button" class="alt" id="clear">Clear all</button><output id="msg" aria-live="polite"></output></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="notes">
+  <div class="wrap">
+    <h2 class="t">Notes &amp; limitations</h2>
+    <p class="sub">These are design prototypes for choosing a direction, not a finished website.</p>
+    <ul class="notes">
+      <li><b>Corporate photography</b>There are no corporate event photographs yet. Every concept shows a styled placeholder where corporate work will go; no wedding or birthday photo is labelled as corporate.</li>
+      <li><b>Enquiries and contact</b>The enquiry forms, WhatsApp and consultation booking are visual placeholders and send nothing. The Instagram links open the real @houzzofdazzle profile.</li>
+      <li><b>Draft copy</b>Service lists, approach wording and the FAQ answers in Pop &amp; Poise are drafts written for the layouts. Please correct anything that does not match how you work. No reviews, prices or awards have been added.</li>
+      <li><b>Client names and credits</b>Some photos show clients’ names, faces or monograms: a wedding welcome sign with the couple’s photo and names, initials on a dance floor, a 50th birthday monogram and a first-birthday sign. Several wedding photos also carry a photographer’s watermark. Confirm permission and credit before any of them go on a public site.</li>
+      <li><b>Photo quality</b>The photos come from Instagram (about 960–1,440 pixels wide). They look sharp on laptops and phones but can soften on very large screens when used full width. Original files would fix this.</li>
+      <li><b>Logo</b>The logo is a cleaned-up version of the Instagram profile image. A vector original from the designer is recommended for the final site.</li>
+      <li><b>Location and contact details</b>No address, service area, phone number or email has been added, because none were provided.</li>
+      <li><b>Testing</b>Checked in Chrome at desktop, tablet and phone widths. Not yet tested on physical iPhones or Android phones, or in Safari and Firefox.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">Houzz of Dazzle · landing page concepts · December 2026 · Photography from @houzzofdazzle</div></footer>
+
+<script>
+const C=[
+ {id:'01-champagne-hour',name:'Champagne Hour',mood:'dark',dir:'Grand occasion: dark, cinematic and symmetrical.',why:'Presents Houzz of Dazzle as an evening-glamour brand. The espresso ground lets the lighting in the photographs glow, and the centred logo plate gives the brand a formal, high-end frame.',sw:['#14100d','#27201a','#dcc394','#b48d4c','#f4ecdf'],type:'Cormorant Garamond + Jost',nav:'Split links around a centred logo plate',hero:'Full-bleed wedding stage in lavender light',port:'Horizontal rail of tall images',appr:'Sticky four-step sequence in roman numerals',enq:'Ivory panel with consultation time chips',moodTxt:'Dark, cinematic'},
+ {id:'02-colour-story',name:'Colour Story',mood:'colour',dir:'Colour as the brand: palettes, swatches and confident hues.',why:'Houzz of Dazzle’s work is defined by bold colour stories. This concept makes choosing a palette the heart of the conversation, from paint-chip photo strips to a colour picker in the enquiry form.',sw:['#fbf7ef','#1e3fae','#e0ae2e','#a98bdb','#f2b38f'],type:'Bricolage Grotesque (one family, many widths)',nav:'Sticky bar with colour-dot links; bottom sheet on phones',hero:'Headline with four photo swatch strips',port:'Palette cards per event',appr:'One paint-chip strip, light to deep cobalt',enq:'Gold panel with palette picker',moodTxt:'Bright, graphic'},
+ {id:'03-occasions-issue',name:'The Occasions Issue',mood:'light',dir:'Editorial: the website as a printed magazine.',why:'Positions the brand as a tastemaker, with room for storytelling. Each occasion gets its own feature spread, and the enquiry is a fill-in-the-blanks letter.',sw:['#f2ede3','#e9e2d4','#1b1a17','#5c564c','#233e9c'],type:'Gloock + Newsreader',nav:'Masthead with contents line; slim bar on scroll',hero:'Magazine cover with cover lines',port:'Feature spreads and a pictures grid',appr:'“Notes on styling” I–IV on a dark page',enq:'Fill-in-the-blanks letter and classified-style contacts',moodTxt:'Editorial, literate'},
+ {id:'04-soft-bloom',name:'Soft Bloom',mood:'colour',dir:'Modern romance: blush, lilac and arches.',why:'Warm and approachable for weddings, showers and birthdays. The arched frames echo ceremony backdrops, and a script accent adds a personal touch without feeling dated.',sw:['#fff8f3','#efd7ce','#cdbde6','#3a2b45','#b8925a'],type:'Gilda Display + Pinyon Script + Mulish',nav:'Centred logo with a sticky pill menu',hero:'Three arched photo windows',port:'Filterable masonry gallery',appr:'Four steps along a dashed curve',enq:'Card with a mini consultation calendar',moodTxt:'Romantic, soft'},
+ {id:'05-studio-form',name:'Studio Form',mood:'light',dir:'Design studio: oversized type, grids and gallery labels.',why:'Frames Houzz of Dazzle as designers rather than decorators. The strict grid and museum-style labels appeal to corporate and design-minded clients.',sw:['#ece8e1','#dcd7ce','#0e0e0d','#58544d','#b8913f'],type:'Archivo Expanded + Instrument Serif italic',nav:'Fixed vertical rail on the left',hero:'Oversized “SET THE SCENE.” with a photo sliver',port:'Index table with hover previews, plus labelled objects',appr:'Listen, Draw, Source, Build',enq:'Black commission form',moodTxt:'Artful, architectural'},
+ {id:'06-the-invitation',name:'The Invitation',mood:'dark',dir:'Stationery suite: the site feels like receiving an invitation.',why:'Ceremonial and personal. Visitors open a card, read a menu and reply on an RSVP, which mirrors the experience of the events themselves.',sw:['#121836','#1b2350','#fbf6ec','#b8964e','#5d4a80'],type:'Cinzel + EB Garamond + Italianno',nav:'Wax seal with a “Programme” card overlay',hero:'Invitation card with three tucked photographs',port:'Photo album with corner mounts',appr:'A dinner-menu card',enq:'RSVP card with reply cards',moodTxt:'Ceremonial, personal'},
+ {id:'07-garden-room',name:'Garden Room',mood:'colour',dir:'Botanical: florals and natural materials lead.',why:'Calm and organic. Soft shapes, sage and clay, and a materials board put the flowers, linens and textures first.',sw:['#eee9df','#a4af96','#33402e','#c9825f','#faf8f3'],type:'Fraunces (soft) + Karla',nav:'Logo and “Menu” opening a sage overlay',hero:'Leaf-shaped photograph with a small inset',port:'Sticky journal with “now looking at” captions',appr:'A short essay rather than steps',enq:'Round contact icons beside a soft white form card',moodTxt:'Organic, calm'},
+ {id:'08-pop-and-poise',name:'Pop & Poise',mood:'colour',dir:'Playful polish: celebration energy with good manners.',why:'Made for birthdays, first birthdays and showers, and native to social media. Balloon-shaped photos and a bento grid feel fun, while the layout stays tidy.',sw:['#fff7ea','#2747d8','#ffc94a','#b9a2f0','#ffb08a'],type:'Fredoka + Figtree',nav:'Floating rounded bar',hero:'Balloon photo spheres for each occasion',port:'Bento grid',appr:'“Pick your vibe” cards and an FAQ',enq:'Cobalt panel with colour-coded event buttons and time slots',moodTxt:'Playful, upbeat'},
+ {id:'09-curtain-call',name:'Curtain Call',mood:'dark',dir:'Theatrical reveal: curtains open, a spotlight follows.',why:'Dramatises the moment guests first see the room, which is what event styling sells. Each occasion is an act, the process reads as playbill credits, and the enquiry is a ticket.',sw:['#07080c','#16246b','#2a46c4','#c9a45c','#f5efe4'],type:'Bodoni Moda + Barlow Condensed',nav:'Ticket logo, “Programme” overlay and act markers',hero:'Velvet curtains open onto a lounge; cursor spotlight',port:'Acts per occasion and expanding encore panels',appr:'Playbill credits with dotted leaders',enq:'Ticket-shaped form with stub contacts',moodTxt:'Dramatic, theatrical'},
+ {id:'10-the-detail',name:'The Detail',mood:'light',dir:'Quiet refinement: luxury through restraint.',why:'Lets the details carry the brand. Photographs are framed and matted like a gallery, a loupe invites a closer look, and the type stays light and spare. Suits high-end weddings and corporate clients.',sw:['#ece9e3','#f7f5f1','#272624','#66625b','#a8873f'],type:'Italiana + Hanken Grotesk',nav:'Numbered text links; scrolling row on phones',hero:'One framed photograph with a wide mat',port:'Gallery wall with a plate catalogue and lightbox',appr:'Five principles as a definition list',enq:'Minimal underlined form with text-line contacts',moodTxt:'Quiet, refined'}
+];
+const ELS=['Palette','Typography','Navigation','Hero','Portfolio','Approach','Enquiry'];
+let S={fav:{},el:{},notes:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('hod-picks')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('hod-picks',JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const grid=document.getElementById('concepts');
+grid.innerHTML=C.map((c,i)=>{const n=String(i+1).padStart(2,'0');return `
+<article class="card" data-mood="${c.mood}" data-id="${c.id}">
+  <a class="shot" href="concepts/${c.id}.html" aria-label="Open ${esc(c.name)}">
+    <img class="dk" src="assets/previews/${c.id}.jpg" alt="Desktop preview of ${esc(c.name)}" loading="${i<2?'eager':'lazy'}">
+    <img class="ph" src="assets/previews/${c.id}-m.jpg" alt="" loading="lazy">
+    <span class="open">Open concept</span>
+  </a>
+  <div class="body">
+    <div class="hd"><h2><small>${n} · ${esc(c.moodTxt)}</small><a href="concepts/${c.id}.html">${esc(c.name)}</a></h2>
+      <button class="fav" aria-pressed="false" data-id="${c.id}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>Shortlist</button></div>
+    <p class="dir">${esc(c.dir)}</p>
+    <p class="why">${esc(c.why)}</p>
+    <div class="sw" aria-label="Palette">${c.sw.map(h=>`<i style="background:${h}" title="${h}"></i>`).join('')}</div>
+    <dl class="traits"><dt>Type</dt><dd>${esc(c.type)}</dd><dt>Navigation</dt><dd>${esc(c.nav)}</dd><dt>Hero</dt><dd>${esc(c.hero)}</dd></dl>
+    <div class="picks"><p>Elements worth keeping</p><div>${ELS.map(e=>`<label><input type="checkbox" data-id="${c.id}" data-el="${e}">${e}</label>`).join('')}</div></div>
+  </div>
+</article>`}).join('');
+document.getElementById('rows').innerHTML=C.map((c,i)=>`<tr><th scope="row"><a href="concepts/${c.id}.html">${String(i+1).padStart(2,'0')} ${esc(c.name)}</a></th><td>${esc(c.moodTxt)}</td><td>${esc(c.type)}</td><td>${esc(c.nav)}</td><td>${esc(c.hero)}</td><td>${esc(c.port)}</td><td>${esc(c.appr)}</td><td>${esc(c.enq)}</td></tr>`).join('');
+const favs=[...document.querySelectorAll('.fav')],boxes=[...document.querySelectorAll('.picks input')];
+const notes=document.getElementById('notes');
+const render=()=>{
+  favs.forEach(b=>b.setAttribute('aria-pressed',!!S.fav[b.dataset.id]));
+  boxes.forEach(x=>x.checked=!!(S.el[x.dataset.id]||[]).includes(x.dataset.el));
+  document.getElementById('nfav').textContent=Object.values(S.fav).filter(Boolean).length;
+  const items=C.filter(c=>S.fav[c.id]||(S.el[c.id]||[]).length);
+  document.getElementById('sum').innerHTML=items.length?items.map(c=>`<li><b>${esc(c.name)}</b>${S.fav[c.id]?' · shortlisted':''}${(S.el[c.id]||[]).length?'<br>Keep: '+S.el[c.id].join(', '):''}</li>`).join(''):'<li class="empty">Nothing picked yet. Use “Shortlist” and the element ticks on each concept.</li>';
+  if(cur==='fav')filter('fav');
+};
+let cur='all';
+const filter=f=>{cur=f;document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));document.querySelectorAll('.card').forEach(c=>{c.hidden=!(f==='all'||(f==='fav'?S.fav[c.dataset.id]:c.dataset.mood===f))})};
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+favs.forEach(b=>b.addEventListener('click',()=>{S.fav[b.dataset.id]=!S.fav[b.dataset.id];save();render()}));
+boxes.forEach(x=>x.addEventListener('change',()=>{const a=new Set(S.el[x.dataset.id]||[]);x.checked?a.add(x.dataset.el):a.delete(x.dataset.el);S.el[x.dataset.id]=ELS.filter(e=>a.has(e));save();render()}));
+notes.value=S.notes||'';notes.addEventListener('input',()=>{S.notes=notes.value;save()});
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+  const lines=C.filter(c=>S.fav[c.id]||(S.el[c.id]||[]).length).map(c=>`- ${c.name}${S.fav[c.id]?' (shortlisted)':''}${(S.el[c.id]||[]).length?': keep '+S.el[c.id].join(', '):''}`);
+  const txt=`Houzz of Dazzle website concepts: picks\n${lines.join('\n')||'- none yet'}${S.notes?'\n\nNotes:\n'+S.notes:''}`;
+  try{await navigator.clipboard.writeText(txt);msg.textContent='Copied.'}catch(e){const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();msg.textContent=ok?'Copied.':'Copy was blocked by the browser.'}
+});
+document.getElementById('clear').addEventListener('click',()=>{if(confirm('Clear all shortlists, ticks and notes?')){S={fav:{},el:{},notes:''};notes.value='';save();render();msg.textContent='Cleared.'}});
+render();
+</script>
+</body>
+</html>

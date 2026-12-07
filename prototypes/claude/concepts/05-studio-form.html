@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houzz of Dazzle — Event Styling Studio</title>
+<meta name="description" content="An event styling and decor studio for weddings, private celebrations and corporate events.">
+<link rel="icon" href="../assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#ece8e1; --concrete:#dcd7ce; --black:#0e0e0d; --grey:#58544d; --gilt:#b8913f; --gilt-dk:#7f6224;
+  --a:"Archivo", "Arial Narrow", sans-serif; --s:"Instrument Serif", Georgia, serif;
+  --rail:84px; --gut:clamp(18px,3.4vw,52px);
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--black) var(--bone)}
+body{background:var(--bone);color:var(--black);font:400 16px/1.6 var(--a);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--black);color:var(--bone)}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+.x{font-stretch:125%;font-weight:850;text-transform:uppercase;letter-spacing:-.035em;line-height:.84}
+.it{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+main,footer{margin-left:var(--rail)}
+
+/* rail */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:50;border-right:1px solid var(--black);background:var(--bone);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0}
+.rail .mk img{width:52px;mix-blend-mode:multiply}
+.rail nav{display:flex;flex-direction:column;gap:26px;align-items:center}
+.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font:600 12px/1 var(--a);font-stretch:112%;letter-spacing:.18em;text-transform:uppercase;padding:6px 4px;position:relative}
+.rail nav a::after{content:"";position:absolute;right:-6px;top:0;bottom:0;width:2px;background:var(--gilt);transform:scaleY(0);transition:transform .4s var(--ease)}
+.rail nav a:hover::after,.rail nav a.on::after{transform:scaleY(1)}
+.rail nav a.cta{background:var(--black);color:var(--bone);padding:16px 10px}
+.rail nav a.cta::after{display:none}
+.rail .ig{display:grid;place-items:center;width:44px;height:44px}
+.topbar{display:none}
+@media (max-width:860px){
+  :root{--rail:0px}
+  .rail{display:none}
+  .topbar{display:flex;position:sticky;top:0;z-index:50;background:var(--bone);border-bottom:1px solid var(--black);align-items:center;justify-content:space-between;padding:10px var(--gut)}
+  .topbar img{height:42px;mix-blend-mode:multiply}
+  .topbar button{font:700 13px/1 var(--a);font-stretch:115%;letter-spacing:.14em;text-transform:uppercase;background:var(--black);color:var(--bone);border:0;padding:14px 16px;cursor:pointer}
+  .mob{position:fixed;inset:0;z-index:60;background:var(--black);color:var(--bone);padding:80px var(--gut) 40px;display:flex;flex-direction:column;gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease)}
+  .mob.open{clip-path:inset(0)}
+  .mob a{font-size:clamp(1.9rem,8.6vw,3.4rem);text-decoration:none}
+  .mob .mlogo{background:var(--bone);align-self:flex-start;padding:10px 14px;margin-bottom:26px}
+  .mob .mlogo img{height:84px;mix-blend-mode:multiply}
+  .mob button{position:absolute;top:18px;right:var(--gut);background:none;border:1px solid var(--bone);color:var(--bone);font:700 13px/1 var(--a);letter-spacing:.14em;padding:12px 14px;cursor:pointer}
+}
+@media (min-width:861px){.mob{display:none}}
+
+/* hero */
+.hero{position:relative;padding:28px var(--gut) clamp(50px,7vw,90px);min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto auto 1fr;column-gap:18px;overflow:hidden}
+.hero .logo{grid-column:9/13;grid-row:1;justify-self:end;width:clamp(110px,11vw,160px);mix-blend-mode:multiply}
+.hero .meta{grid-column:1/8;grid-row:1;align-self:center;font:600 12px/1.5 var(--a);font-stretch:112%;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{grid-column:1/-1;grid-row:2/4;font-size:clamp(4.4rem,16.4vw,17rem);margin-top:clamp(20px,4vw,50px);position:relative;z-index:1}
+.hero h1 span{display:block;animation:slide 1.1s var(--ease) both}
+.hero h1 span:nth-child(2){padding-left:12%;animation-delay:.08s}
+.hero h1 span:nth-child(3){animation-delay:.16s}
+@keyframes slide{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hero .sliver{grid-column:10/13;grid-row:2/4;position:relative;z-index:2;align-self:start;margin-top:clamp(10px,2vw,30px);animation:drop 1.4s .2s var(--ease) both}
+.hero .sliver img{width:100%;aspect-ratio:3/4.3;object-fit:cover;object-position:50% 40%}
+@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.hero .sliver figcaption{font:500 12px/1.4 var(--a);margin-top:8px;color:var(--grey)}
+.hero .lede{grid-column:1/6;grid-row:4;align-self:end;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:40ch;margin-top:30px}
+.hero .lede .it{font-size:1.25em}
+.hero .low{grid-column:6/9;grid-row:4;align-self:end;margin-top:30px}
+.hero .low img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero .low figcaption{font:500 12px/1.4 var(--a);margin-top:8px;color:var(--grey)}
+.hero .go{grid-column:9/13;grid-row:4;align-self:end;justify-self:end;display:inline-flex;align-items:center;gap:14px;font:700 13px/1 var(--a);font-stretch:118%;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--black);color:var(--bone);padding:20px 22px;transition:background .3s}
+.hero .go:hover{background:var(--gilt-dk)}
+@media (max-width:860px){
+  .hero{display:flex;flex-direction:column;min-height:0;gap:22px}
+  .hero .logo{display:none}
+  .hero h1{margin-top:6px}
+  .hero h1 span:nth-child(2){padding-left:18%}
+  .hero .sliver{width:62%;align-self:flex-end;margin-top:-2vw}
+  .hero .low{width:70%}
+  .hero .go{align-self:flex-start}
+}
+
+/* section shell */
+.sec{padding:clamp(80px,11vw,150px) var(--gut);border-top:1px solid var(--black)}
+.sec-h{display:grid;grid-template-columns:repeat(12,1fr);column-gap:18px;margin-bottom:clamp(40px,6vw,80px);align-items:end}
+.sec-h h2{grid-column:1/-1;font-size:clamp(3rem,7.4vw,8rem)}
+.sec-h p{grid-column:8/13;font-size:17px;color:var(--grey);max-width:40ch;margin-top:20px}
+@media (max-width:860px){.sec-h{display:block}.sec-h p{margin-top:18px}}
+@media (max-width:560px){.sec-h h2{font-size:9.2vw}.hero h1{font-size:17vw}}
+
+/* index */
+.index{width:100%;border-collapse:collapse}
+.index th{text-align:left;font:600 11px/1 var(--a);font-stretch:112%;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);padding:0 0 14px;border-bottom:1px solid var(--black)}
+.index td{padding:26px 0;border-bottom:1px solid var(--black);vertical-align:middle}
+.index tr.row{cursor:pointer;transition:background .3s}
+.index tr.row:hover{background:var(--concrete)}
+.index .t{font-size:clamp(1.6rem,3.2vw,3rem);font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1;padding-left:10px}
+.index .c{font-family:var(--s);font-style:italic;font-size:1.4rem}
+.index .e{color:var(--grey);font-size:15px;max-width:34ch}
+.index .th{width:92px;padding-right:10px;display:none}
+.index .th img{width:80px;height:80px;object-fit:cover}
+.index .th .phb{width:80px;height:80px;border:1px dashed var(--black)}
+.peek{position:fixed;z-index:30;width:260px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .4s var(--ease);background:var(--black)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek .phb{width:100%;height:100%;display:grid;place-items:center;color:var(--bone);font:600 12px/1.5 var(--a);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:20px}
+@media (max-width:860px){.index thead{display:none}.index tr.row{display:grid;grid-template-columns:80px 1fr;column-gap:16px;padding:18px 0;border-bottom:1px solid var(--black)}.index td{border:0;padding:0}.index .th{display:block;grid-row:1/4}.index .t{padding:0;font-size:1.5rem}.index .e{font-size:14px}.peek{display:none}}
+
+/* occasions: columns */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px}
+.col .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(2.6rem,4.2vw,4.6rem)}
+.col figure{aspect-ratio:3/4.4;overflow:hidden;background:var(--concrete)}
+.col img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.col:hover img{filter:none;transform:scale(1.03)}
+.col .body{grid-column:2}
+.col p{font-size:16px;color:var(--grey);margin-top:16px;max-width:38ch}
+.col p .it{color:var(--black);font-size:1.3em}
+.col .phc{height:100%;display:grid;place-items:center;text-align:center;border:1px solid var(--black);padding:20px}
+.col .phc b{display:block;font-family:var(--s);font-style:italic;font-weight:400;font-size:2rem;line-height:1.1}
+.col .phc small{display:block;font:600 11px/1.5 var(--a);letter-spacing:.16em;text-transform:uppercase;margin-top:10px;color:var(--grey)}
+@media (hover:none){.col img{filter:none}}
+@media (max-width:980px){.cols3{grid-template-columns:1fr;gap:56px}.col figure{aspect-ratio:4/3}}
+
+/* objects */
+.objects{background:var(--concrete)}
+.obj-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:18px;row-gap:clamp(40px,6vw,90px)}
+.obj figure{background:var(--bone);padding:clamp(10px,1.4vw,18px)}
+.obj img{width:100%;object-fit:cover}
+.obj .lab{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:12px;border-top:1px solid var(--black);padding-top:10px}
+.obj .lab b{font-family:var(--s);font-style:italic;font-weight:400;font-size:1.45rem;line-height:1.1}
+.obj .lab span{font:600 11px/1.5 var(--a);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:right}
+.o1{grid-column:1/6}.o1 img{aspect-ratio:4/5}
+.o2{grid-column:7/13;margin-top:18%}.o2 img{aspect-ratio:3/2}
+.o3{grid-column:2/5}.o3 img{aspect-ratio:3/4}
+.o4{grid-column:6/10;margin-top:-12%}.o4 img{aspect-ratio:4/5}
+.o5{grid-column:10/13;margin-top:8%}.o5 img{aspect-ratio:3/4.4}
+.o6{grid-column:3/9}.o6 img{aspect-ratio:16/10}
+@media (max-width:860px){.obj-grid{grid-template-columns:1fr 1fr;row-gap:30px}.obj{grid-column:auto!important;margin-top:0!important}.o1,.o6{grid-column:1/-1!important}.obj .lab{grid-template-columns:1fr}.obj .lab span{text-align:left}}
+
+/* disciplines */
+.disc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--black);border-left:1px solid var(--black)}
+.disc article{border-right:1px solid var(--black);border-bottom:1px solid var(--black);padding:clamp(22px,2.6vw,36px);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s,color .4s}
+.disc article:hover{background:var(--black);color:var(--bone)}
+.disc h3{font-size:clamp(1.8rem,2.8vw,2.8rem)}
+.disc p{font-family:var(--s);font-style:italic;font-size:1.35rem;line-height:1.3;max-width:26ch;margin-top:30px}
+@media (max-width:860px){.disc{grid-template-columns:1fr}.disc article{min-height:0}}
+
+/* method */
+.method ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.method li{border-top:6px solid var(--black);padding-top:20px}
+.method h3{font-size:clamp(2rem,3.5vw,3.9rem)}
+.method h3 .it{color:var(--gilt-dk);font-size:.8em}
+.method p{margin-top:18px;color:var(--grey);max-width:30ch}
+@media (max-width:980px){.method ol{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media (max-width:520px){.method ol{grid-template-columns:1fr}}
+
+/* commission */
+.commission{background:var(--black);color:var(--bone);border-top:0}
+.commission ::selection{background:var(--bone);color:var(--black)}
+.commission .sec-h p{color:#b9b3a8}
+.com-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,5vw,80px)}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+.cf{display:flex;flex-direction:column;gap:8px}
+.cf.full{grid-column:1/-1}
+.cf label{font:600 11px/1 var(--a);font-stretch:112%;letter-spacing:.16em;text-transform:uppercase;color:#b9b3a8}
+.cf input,.cf select,.cf textarea{font:400 19px/1.3 var(--a);color:var(--bone);background:transparent;border:0;border-bottom:1px solid #6d685f;padding:10px 0;outline:none;border-radius:0;width:100%}
+.cf select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ece8e1' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 2px center}
+.cf select option{color:var(--black)}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--gilt)}
+.cf input::placeholder,.cf textarea::placeholder{color:#8f897f}
+.cf input[type=date]{color-scheme:dark}
+.cf textarea{min-height:110px;resize:vertical}
+.csend{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.csend button{font:700 13px/1 var(--a);font-stretch:118%;letter-spacing:.14em;text-transform:uppercase;background:var(--bone);color:var(--black);border:0;padding:20px 26px;cursor:pointer;transition:background .3s}
+.csend button:hover{background:var(--gilt)}
+.csend output{color:#b9b3a8;font-size:15px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;border-top:1px solid #4a4741;text-decoration:none;transition:padding .4s var(--ease),color .3s}
+.links a:last-child{border-bottom:1px solid #4a4741}
+.links a:hover{padding-left:12px;color:var(--gilt)}
+.links b{font-size:clamp(1.5rem,2.4vw,2.2rem);font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;display:block;line-height:1}
+.links small{font-family:var(--s);font-style:italic;font-size:1.15rem;color:#b9b3a8}
+@media (max-width:900px){.com-grid{grid-template-columns:1fr}.cform{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--black);padding:clamp(50px,7vw,90px) var(--gut) 110px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:end}
+footer img{width:clamp(160px,18vw,240px);mix-blend-mode:multiply}
+footer p{font-size:14px;color:var(--grey);max-width:44ch}
+footer nav{display:flex;flex-direction:column;gap:6px;text-align:right;font:600 12px/1.6 var(--a);letter-spacing:.14em;text-transform:uppercase}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--gilt-dk)}
+@media (max-width:860px){footer{grid-template-columns:1fr}footer nav{text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+</svg>
+
+<aside class="rail" aria-label="Site navigation">
+  <a class="mk" href="#top" aria-label="Houzz of Dazzle home"><img src="../assets/brand/mark.png" alt="Houzz of Dazzle monogram"></a>
+  <nav>
+    <a href="#index">Work</a>
+    <a href="#occasions">Occasions</a>
+    <a href="#disciplines">Disciplines</a>
+    <a href="#method">Method</a>
+    <a class="cta" href="#commission">Commission</a>
+  </nav>
+  <a class="ig" href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
+</aside>
+<div class="topbar">
+  <a href="#top" aria-label="Houzz of Dazzle home"><img src="../assets/brand/mark.png" alt="Houzz of Dazzle monogram"></a>
+  <button type="button" aria-expanded="false" aria-controls="mob" class="open-m">Menu</button>
+</div>
+<div class="mob x" id="mob">
+  <button type="button" class="close-m">Close</button>
+  <span class="mlogo"><img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor"></span>
+  <a href="#index">Work</a><a href="#occasions">Occasions</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#commission">Commission</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <span class="meta">Event styling &amp; decor studio · Weddings · Celebrations · Corporate</span>
+    <img class="logo" src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor">
+    <h1 class="x"><span>Set</span><span>the</span><span>scene.</span></h1>
+    <figure class="sliver"><img src="../assets/photos/DU4tXeHDYq8.jpg" alt="A tall gold candelabra wound with mauve roses and vines above a long wedding table." fetchpriority="high"><figcaption>Candelabra, roses, vine. Wedding reception.</figcaption></figure>
+    <p class="lede">Houzz of Dazzle is an event styling studio. We design and build <span class="it">backdrops, tables and installations</span> for weddings, private celebrations and corporate events.</p>
+    <figure class="low"><img src="../assets/photos/DVhicf9jOyG-sm.jpg" alt="Diagonal overhead view of a long table set in gold and navy." style="object-position:50% 45%"><figcaption>The long table. Milestone birthday.</figcaption></figure>
+    <a class="go" href="#commission">Commission a room <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <section class="sec" id="index">
+    <div class="sec-h"><h2 class="x">Index</h2><p>Selected rooms by occasion. Hover a row to preview it, or scroll on to see them in full.</p></div>
+    <table class="index">
+      <thead><tr><th class="th"></th><th>Project</th><th>Occasion</th><th>Elements</th></tr></thead>
+      <tbody>
+        <tr class="row" data-img="../assets/photos/DU4th4YDcgv-sm.jpg" tabindex="0"><td class="th"><img src="../assets/photos/DU4th4YDcgv-sm.jpg" alt="" loading="lazy"></td><td class="t">Lilac reception</td><td class="c">Wedding</td><td class="e">Stage &amp; floral columns, candelabra centrepieces, place settings, welcome sign</td></tr>
+        <tr class="row" data-img="../assets/photos/DVheWRlEa0f-sm.jpg" tabindex="0"><td class="th"><img src="../assets/photos/DVheWRlEa0f-sm.jpg" alt="" loading="lazy"></td><td class="t">Cobalt milestone</td><td class="c">Private celebration</td><td class="e">Velvet backdrop, lounge, long tables, menus, cake setting</td></tr>
+        <tr class="row" data-img="../assets/photos/DcU8f5XtZJd-sm.jpg" tabindex="0"><td class="th"><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="" loading="lazy"></td><td class="t">Cloud birthday</td><td class="c">Private celebration</td><td class="e">Cloud signage, arch, toile backdrop</td></tr>
+        <tr class="row" data-img="" tabindex="0"><td class="th"><div class="phb"></div></td><td class="t">Corporate commissions</td><td class="c">Corporate</td><td class="e">Imagery to be added: launches, galas, conferences</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div class="peek" aria-hidden="true"></div>
+
+  <section class="sec" id="occasions">
+    <div class="sec-h"><h2 class="x">Three <span class="it">occasions</span></h2><p>One studio, three kinds of brief. Each gets the same rigour, from the first sketch to the last placement.</p></div>
+    <div class="cols3">
+      <article class="col"><span class="v x">Weddings</span><div><figure><img src="../assets/photos/DU4vqBpDROA-sm.jpg" alt="Wedding stage with sparklers and lavender light." loading="lazy"></figure><p><span class="it">Ceremony to reception.</span> Stages, aisles, florals, tablescapes and welcome displays.</p></div></article>
+      <article class="col"><span class="v x">Celebrations</span><div><figure><img src="../assets/photos/DVhdXhCkaIM-sm.jpg" alt="Blue and white birthday cake with gold pearls." loading="lazy" style="object-position:35% 50%"></figure><p><span class="it">Milestones &amp; birthdays.</span> Backdrops, lounges, cake tables and personalised details.</p></div></article>
+      <article class="col"><span class="v x">Corporate</span><div><figure><div class="phc"><div><b>Corporate imagery to come</b><small>Image placeholder</small></div></div></figure><p><span class="it">Launches to galas.</span> Branded stages, photo walls, dinner tables and lounges.</p></div></article>
+    </div>
+  </section>
+
+  <section class="sec objects" id="objects">
+    <div class="sec-h"><h2 class="x">Objects</h2><p>Details from recent rooms, photographed as they were installed.</p></div>
+    <div class="obj-grid">
+      <article class="obj o1"><figure><img src="../assets/photos/DU4vSsCjR9d.jpg" alt="Gold candelabra centrepiece with white roses on a round wedding table." loading="lazy"><div class="lab"><b>Candelabra, white roses</b><span>Wedding</span></div></figure></article>
+      <article class="obj o2"><figure><img src="../assets/photos/DVhcoK1EX6w.jpg" alt="Gold filigree charger with cobalt napkin and menu." loading="lazy"><div class="lab"><b>Filigree charger, cobalt linen</b><span>Milestone</span></div></figure></article>
+      <article class="obj o3"><figure><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="Cloud sign with teddy bear above a toile arch." loading="lazy" style="object-position:50% 25%"><div class="lab"><b>Cloud sign, toile arch</b><span>Birthday</span></div></figure></article>
+      <article class="obj o4"><figure><img src="../assets/photos/DVhjUTAjNRK-sm.jpg" alt="Crushed blue velvet backdrop with gold acrylic monogram and florals." loading="lazy" style="object-position:70% 50%"><div class="lab"><b>Velvet, acrylic monogram</b><span>Milestone</span></div></figure></article>
+      <article class="obj o5"><figure><img src="../assets/photos/DU4uQ1mDXqm-sm.jpg" alt="Wedding place setting with gold charger and lilac napkin." loading="lazy" style="object-position:50% 70%"><div class="lab"><b>Place setting, table seven</b><span>Wedding</span></div></figure></article>
+      <article class="obj o6"><figure><img src="../assets/photos/DU4usyfjTJD.jpg" alt="Wide view of a wedding reception with aisle and stage." loading="lazy" style="object-position:50% 55%"><div class="lab"><b>The room, before guests</b><span>Wedding</span></div></figure></article>
+    </div>
+  </section>
+
+  <section class="sec" id="disciplines">
+    <div class="sec-h"><h2 class="x">Disciplines</h2><p>What the studio designs, sources and installs.</p></div>
+    <div class="disc">
+      <article><h3 class="x">Backdrops</h3><p>Velvet, drape, arches and acrylic: the wall everyone faces.</p></article>
+      <article><h3 class="x">Tables</h3><p>Chargers, linen, glass and print, set place by place.</p></article>
+      <article><h3 class="x">Florals</h3><p>Columns, centrepieces and candelabra arrangements.</p></article>
+      <article><h3 class="x">Lounges</h3><p>Soft seating and styled corners made for photographs.</p></article>
+      <article><h3 class="x">Signage</h3><p>Welcome boards, monograms and table numbers.</p></article>
+      <article><h3 class="x">Drape &amp; light</h3><p>Fabric and colour that change a room after dark.</p></article>
+    </div>
+  </section>
+
+  <section class="sec method" id="method">
+    <div class="sec-h"><h2 class="x">Method</h2><p>Four stages, in this order, every time.</p></div>
+    <ol>
+      <li><h3 class="x">Listen<span class="it">.</span></h3><p>The occasion, the venue, the guests and the brief, whether that's a couple, a family or a brand team.</p></li>
+      <li><h3 class="x">Draw<span class="it">.</span></h3><p>A concept, a palette and a plan of the room, shared and refined with you.</p></li>
+      <li><h3 class="x">Source<span class="it">.</span></h3><p>Every backdrop, bloom, linen and sign chosen to work as one composition.</p></li>
+      <li><h3 class="x">Build<span class="it">.</span></h3><p>Installation and final styling on site, finished before the doors open.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec commission" id="commission">
+    <div class="sec-h"><h2 class="x">Commission <span class="it">a room</span></h2><p>Tell us what you're planning. We'll reply to arrange a conversation.</p></div>
+    <div class="com-grid">
+      <form class="cform" id="enq" novalidate>
+        <div class="cf"><label for="n">Name</label><input id="n" autocomplete="name" placeholder="Your name"></div>
+        <div class="cf"><label for="e">Email</label><input id="e" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="cf"><label for="t">Occasion</label><select id="t"><option>Wedding</option><option>Private celebration</option><option>Corporate event</option><option>Other</option></select></div>
+        <div class="cf"><label for="d">Date</label><input id="d" type="date"></div>
+        <div class="cf"><label for="v">Venue</label><input id="v" placeholder="Venue or city"></div>
+        <div class="cf"><label for="g">Guests</label><input id="g" inputmode="numeric" placeholder="Approximate number"></div>
+        <div class="cf full"><label for="m">Brief</label><textarea id="m" placeholder="Palette, references, the effect you want"></textarea></div>
+        <div class="csend"><button type="submit">Send brief</button><output aria-live="polite"></output></div>
+      </form>
+      <div class="links">
+        <a href="#" data-ph><span><b>WhatsApp</b><small>Message the studio</small></span><svg class="icon"><use href="#i-ne"/></svg></a>
+        <a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener"><span><b>Instagram</b><small>DM @houzzofdazzle</small></span><svg class="icon"><use href="#i-ne"/></svg></a>
+        <a href="#" data-ph><span><b>Consultation</b><small>Book a studio conversation</small></span><svg class="icon"><use href="#i-ne"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor">
+  <p>Event styling and decor for weddings, private celebrations and corporate events. Photography from @houzzofdazzle. © 2026 Houzz of Dazzle.</p>
+  <nav aria-label="Footer"><a href="#index">Work</a><a href="#method">Method</a><a href="#commission">Commission</a><a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener">Instagram</a></nav>
+</footer>
+
+<script>
+const mob=document.getElementById('mob'),om=document.querySelector('.open-m');
+om.addEventListener('click',()=>{mob.classList.add('open');om.setAttribute('aria-expanded',true)});
+const closeM=()=>{mob.classList.remove('open');om.setAttribute('aria-expanded',false)};
+document.querySelector('.close-m').addEventListener('click',closeM);
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeM));
+const peek=document.querySelector('.peek');
+document.querySelectorAll('.index tr.row').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{peek.innerHTML=r.dataset.img?`<img src="${r.dataset.img}" alt="">`:'<div class="phb">Corporate imagery to be added</div>';peek.classList.add('on')});
+  r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+  r.addEventListener('mousemove',e=>{peek.style.left=e.clientX+150+'px';peek.style.top=e.clientY+'px'});
+  r.addEventListener('click',()=>document.getElementById(r.dataset.img?'objects':'occasions').scrollIntoView({behavior:'smooth'}));
+  r.addEventListener('keydown',e=>{if(e.key==='Enter')r.click()});
+});
+const links=[...document.querySelectorAll('.rail nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let i=secs.findLastIndex(s=>s&&s.getBoundingClientRect().top<innerHeight*.4);links.forEach((a,j)=>a.classList.toggle('on',j===i))},{passive:true});
+document.getElementById('enq').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('output').textContent='Design preview: briefs are not sent yet.'});
+document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.querySelector('small').textContent='Link to be connected'}));
+</script>
+<script src="../assets/review-bar.js" defer></script>
+</body>
+</html>

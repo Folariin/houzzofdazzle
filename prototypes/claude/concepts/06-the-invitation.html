@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houzz of Dazzle — You're Invited</title>
+<meta name="description" content="Event styling and decor for weddings, private celebrations and corporate events.">
+<link rel="icon" href="../assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Italianno&display=swap" rel="stylesheet">
+<style>
+:root{
+  --table:#121836; --table-2:#1b2350; --card:#fbf6ec; --card-2:#f4ecdb; --foil:#b8964e; --foil-lt:#dcc289; --foil-tx:#8a6a2c;
+  --ink:#26222c; --muted:#655c68; --seal:#5d4a80;
+  --c:"Cinzel", "Times New Roman", serif; --g:"EB Garamond", Georgia, serif; --s:"Italianno", cursive;
+  --gut:clamp(16px,4vw,48px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--foil) var(--table)}
+body{background:var(--table);color:var(--card);font:400 19px/1.6 var(--g);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../assets/photos/DVhjUTAjNRK-sm.jpg) 0% 78%/240% auto;opacity:.16;filter:saturate(.7) brightness(.8)}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--foil-lt);color:var(--table)}
+:focus-visible{outline:2px solid var(--foil-lt);outline-offset:3px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.caps{font-family:var(--c);letter-spacing:.14em;text-transform:uppercase}
+.script{font-family:var(--s);font-weight:400;letter-spacing:0;text-transform:none}
+
+/* paper */
+.paper{background:var(--card);color:var(--ink);position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25)}
+.paper ::selection{background:var(--table);color:var(--card)}
+.foil{position:absolute;inset:12px;border:1px solid var(--foil);pointer-events:none}
+.foil::after{content:"";position:absolute;inset:5px;border:.5px solid var(--foil);opacity:.7}
+
+/* top */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px var(--gut);pointer-events:none}
+.top > *{pointer-events:auto}
+.seal{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 0 0 3px var(--table),0 0 0 4px var(--foil);text-decoration:none}
+.seal img{width:40px;mix-blend-mode:multiply}
+.menu-btn{font:500 13px/1 var(--c);letter-spacing:.2em;text-transform:uppercase;color:var(--card);background:rgba(18,24,54,.88);border:1px solid var(--foil);padding:14px 18px;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.menu-btn:hover{background:var(--foil);color:var(--table)}
+.prog{position:fixed;inset:0;z-index:60;background:rgba(10,13,30,.82);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.prog.open{opacity:1;visibility:visible}
+.prog .paper{width:min(440px,100%);padding:54px 44px 44px;text-align:center;transform:translateY(30px) rotate(-1.5deg);transition:transform .6s var(--ease)}
+.prog.open .paper{transform:none}
+.prog h2{font:400 3.2rem/1 var(--s);color:var(--seal)}
+.prog ol{list-style:none;margin-top:18px;text-align:left}
+.prog li a{display:flex;align-items:baseline;gap:10px;padding:10px 0;text-decoration:none;font-size:20px}
+.prog li a span:nth-child(2){flex:1;border-bottom:1px dotted var(--foil);transform:translateY(-5px)}
+.prog li a em{font-family:var(--c);font-style:normal;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.prog li a:hover{color:var(--seal)}
+.prog .x{position:absolute;top:22px;right:24px;background:none;border:0;cursor:pointer;color:var(--ink);padding:8px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;padding:110px var(--gut) 90px;position:relative;overflow:hidden}
+.stack{position:relative;width:min(540px,100%)}
+.tuck{position:absolute;background:#fff;padding:10px 10px 30px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);animation:fan 1.4s .6s var(--ease) both}
+.tuck img{width:100%;height:100%;object-fit:cover}
+.tuck figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 1.35rem/1 var(--s);color:var(--ink)}
+.t1{width:52%;aspect-ratio:3/3.8;left:-34%;top:12%;--r:-9deg;transform:rotate(var(--r))}
+.t2{width:56%;aspect-ratio:4/3.2;right:-38%;top:6%;--r:7deg;transform:rotate(var(--r))}
+.t3{width:42%;aspect-ratio:3/3.6;right:-26%;bottom:4%;--r:-4deg;transform:rotate(var(--r))}
+@keyframes fan{from{opacity:0;transform:rotate(0) translate(0,30px) scale(.9)}to{opacity:1;transform:rotate(var(--r))}}
+.inv{padding:clamp(40px,7vw,64px) clamp(24px,6vw,58px) clamp(40px,6vw,56px);text-align:center;animation:lift 1.3s var(--ease) both;z-index:2}
+@keyframes lift{from{opacity:0;transform:translateY(70px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.inv .logo{width:min(150px,44%);margin:0 auto 18px;mix-blend-mode:multiply}
+.inv .req{font-style:italic;font-size:clamp(18px,2vw,21px);color:var(--muted)}
+.inv h1{font:500 clamp(1.25rem,2.8vw,1.8rem)/1.5 var(--c);letter-spacing:.12em;margin:14px 0}
+.inv h1 span{display:block}
+.inv h1 i{display:block;font:400 1.6rem/1 var(--s);letter-spacing:0;color:var(--foil-tx);margin:2px 0}
+.inv .line{font-size:17px;max-width:32ch;margin:0 auto;color:var(--muted)}
+.inv .rsvp{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font:500 13px/1 var(--c);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;background:var(--table);color:var(--card);padding:16px 24px;transition:background .3s}
+.inv .rsvp:hover{background:var(--seal)}
+.inv .album-link{display:block;margin-top:14px;font-style:italic;font-size:17px;color:var(--muted)}
+@media (max-width:820px){
+  .hero{padding-top:120px}
+  .t1{width:38%;left:-6%;top:-70px}.t2{width:40%;right:-6%;top:-80px}.t3{display:none}
+  .stack{margin-top:70px}
+}
+
+/* section heads on the table */
+.sec{padding:clamp(80px,11vw,140px) var(--gut)}
+.head{text-align:center;margin-bottom:clamp(40px,6vw,70px)}
+.head .script{display:block;font-size:clamp(3.6rem,7vw,5.6rem);line-height:.9;color:var(--foil-lt)}
+.head h2{font:500 clamp(1rem,1.5vw,1.25rem)/1.4 var(--c);letter-spacing:.24em;text-transform:uppercase;margin-top:4px}
+.head p{font-style:italic;color:#cfd2e2;max-width:46ch;margin:16px auto 0}
+
+/* details cards */
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);max-width:1180px;margin:0 auto;align-items:start}
+.dcard{padding:clamp(30px,3.6vw,46px) clamp(22px,2.6vw,34px) 38px;text-align:center;transition:transform .6s var(--ease)}
+.dcard:nth-child(1){transform:rotate(-1.6deg)}
+.dcard:nth-child(2){transform:rotate(.8deg) translateY(30px)}
+.dcard:nth-child(3){transform:rotate(-.6deg)}
+.dcard:hover{transform:rotate(0) translateY(-6px)}
+.dcard.arch{border-radius:999px 999px 4px 4px;padding-top:70px}
+.dcard.arch .foil{border-radius:999px 999px 0 0}
+.dcard.arch .foil::after{border-radius:999px 999px 0 0}
+.mount{width:72%;margin:0 auto 22px;aspect-ratio:4/3;padding:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);position:relative}
+.mount img{width:100%;height:100%;object-fit:cover}
+.mount.empty{display:grid;place-items:center;background:var(--card-2);border:1px dashed var(--foil)}
+.mount.empty span{font:400 1.7rem/1 var(--s);color:var(--muted)}
+.dcard h3{font:500 1.35rem/1.2 var(--c);letter-spacing:.16em;text-transform:uppercase}
+.dcard .script{display:block;font-size:1.9rem;line-height:1;color:var(--foil-tx);margin:4px 0 12px}
+.dcard p{font-size:17px;color:var(--muted)}
+.dcard ul{list-style:none;margin-top:16px;font-size:16px}
+.dcard li{padding:5px 0}
+.dcard li::before{content:"";display:inline-block;width:5px;height:5px;background:var(--foil);transform:rotate(45deg);margin-right:10px;vertical-align:middle}
+@media (max-width:900px){.details{grid-template-columns:1fr;max-width:460px;gap:34px}.dcard:nth-child(n){transform:none}}
+
+/* menu */
+.menu-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);max-width:1100px;margin:0 auto;align-items:center}
+.print{background:#fff;padding:12px 12px 44px;transform:rotate(-3deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.6);position:relative}
+.print img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.print figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 1.6rem/1 var(--s);color:var(--ink)}
+.menucard{padding:clamp(40px,5vw,64px) clamp(26px,4vw,52px);text-align:center;max-width:480px}
+.menucard .script.big{font-size:4.4rem;line-height:.8;color:var(--seal);display:block}
+.menucard .sub{font:500 12px/1 var(--c);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.course{padding:20px 0;border-bottom:1px solid rgba(184,150,78,.5)}
+.course:last-of-type{border-bottom:0}
+.course h3{font:500 .95rem/1.3 var(--c);letter-spacing:.22em;text-transform:uppercase;color:var(--foil-tx)}
+.course b{display:block;font:500 1.3rem/1.3 var(--g);margin-top:6px}
+.course p{font-style:italic;font-size:17px;color:var(--muted)}
+.menucard .thanks{font:400 2rem/1 var(--s);color:var(--seal);margin-top:14px}
+@media (max-width:860px){.menu-wrap{grid-template-columns:1fr;justify-items:center}.print{width:min(380px,90%)}}
+
+/* album */
+.album{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,60px);background:var(--card-2)}
+.album-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,34px);position:relative}
+.ph{background:#fff;padding:9px 9px 40px;box-shadow:0 10px 20px -10px rgba(0,0,0,.45);position:relative;transition:transform .5s var(--ease)}
+.ph:nth-child(odd){transform:rotate(-1.4deg)}
+.ph:nth-child(even){transform:rotate(1.2deg)}
+.ph:nth-child(3n){transform:rotate(-.4deg) translateY(16px)}
+.ph:hover{transform:rotate(0) scale(1.03);z-index:2}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ph.wide{grid-column:span 2}
+.ph.wide img{aspect-ratio:16/10}
+.ph::before,.ph::after{content:"";position:absolute;width:26px;height:26px;background:linear-gradient(135deg,var(--foil) 50%,transparent 50%);top:2px;left:2px;opacity:.85}
+.ph::after{left:auto;right:2px;transform:rotate(90deg)}
+.ph figcaption{position:absolute;left:8px;right:8px;bottom:6px;text-align:center;font:400 1.5rem/1 var(--s);color:var(--ink)}
+.ph.empty .blank{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;background:var(--card);border:1px dashed var(--foil);padding:14px}
+.ph.empty .blank span{font:400 1.8rem/1.05 var(--s);color:var(--muted)}
+.ph.empty .blank small{display:block;font:500 10px/1.5 var(--c);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+@media (max-width:900px){.album-grid{grid-template-columns:1fr 1fr}.ph.wide{grid-column:span 2}}
+
+/* rsvp */
+.rsvp-card{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(22px,6vw,70px)}
+.rsvp-card .head{margin-bottom:30px}
+.rsvp-card .head .script{color:var(--seal)}
+.rsvp-card .head h2{color:var(--ink)}
+.rsvp-card .head p{color:var(--muted)}
+.rform{display:grid;gap:22px}
+.rline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rline label{font:500 12px/1 var(--c);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.rline input,.rline textarea{flex:1;min-width:180px;font:italic 400 20px/1.4 var(--g);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:4px 2px;outline:none;border-radius:0}
+.rline input:focus,.rline textarea:focus{border-color:var(--seal)}
+.rline input::placeholder,.rline textarea::placeholder{color:#9a8f92}
+.rline textarea{min-height:90px;resize:vertical;border:1px solid rgba(38,34,44,.4);padding:10px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.checks{border:0}
+.checks legend{font:500 12px/1 var(--c);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.checks label{display:inline-flex;align-items:center;gap:10px;margin:0 22px 8px 0;font-size:19px;cursor:pointer}
+.checks input{appearance:none;width:20px;height:20px;border:1px solid var(--ink);display:grid;place-items:center;cursor:pointer;margin:0}
+.checks input:checked::after{content:"";width:10px;height:10px;background:var(--seal)}
+.rsend{display:flex;justify-content:center;flex-direction:column;align-items:center;gap:12px;margin-top:10px}
+.rsend button{font:500 13px/1 var(--c);letter-spacing:.22em;text-transform:uppercase;background:var(--table);color:var(--card);border:0;padding:18px 30px;cursor:pointer;transition:background .3s}
+.rsend button:hover{background:var(--seal)}
+.rsend output{font-style:italic;color:var(--muted);font-size:17px}
+.replies{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:40px auto 0}
+.reply{padding:28px 22px 26px;text-align:center;text-decoration:none;transition:transform .4s var(--ease)}
+.reply:hover{transform:translateY(-4px) rotate(-.5deg)}
+.reply .icon{width:26px;height:26px;color:var(--seal);margin:0 auto 10px;display:block}
+.reply b{display:block;font:500 13px/1.3 var(--c);letter-spacing:.18em;text-transform:uppercase}
+.reply small{display:block;font-style:italic;font-size:16px;color:var(--muted);margin-top:4px}
+@media (max-width:700px){.two{grid-template-columns:1fr}.replies{grid-template-columns:1fr}}
+
+footer{text-align:center;padding:40px var(--gut) 110px;color:#cfd2e2}
+footer .paper{display:inline-block;padding:22px 26px;margin-bottom:26px}
+footer .paper img{height:110px;mix-blend-mode:multiply}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;font:500 12px/1 var(--c);letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+footer nav a{text-decoration:none;padding:6px 0}
+footer nav a:hover{color:var(--foil-lt)}
+footer small{font-style:italic;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 9.2c.2 2.6 2.2 4.7 4.8 5l1-1.3-1.6-.9-.8.6a3.6 3.6 0 0 1-1.9-1.9l.6-.8-.9-1.6Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="1.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></symbol>
+</svg>
+
+<div class="top">
+  <a class="seal" href="#top" aria-label="Houzz of Dazzle home"><img src="../assets/brand/mark.png" alt=""></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="prog"><svg class="icon"><use href="#i-env"/></svg>Programme</button>
+</div>
+<div class="prog" id="prog" role="dialog" aria-modal="true" aria-label="Programme">
+  <div class="paper">
+    <span class="foil"></span>
+    <button class="x" aria-label="Close programme"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h2>Programme</h2>
+    <ol>
+      <li><a href="#top"><span>The invitation</span><span></span><em>I</em></a></li>
+      <li><a href="#details"><span>The details</span><span></span><em>II</em></a></li>
+      <li><a href="#menu"><span>The menu</span><span></span><em>III</em></a></li>
+      <li><a href="#album"><span>The album</span><span></span><em>IV</em></a></li>
+      <li><a href="#rsvp"><span>Kindly reply</span><span></span><em>V</em></a></li>
+    </ol>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Invitation">
+    <div class="stack">
+      <figure class="tuck t1"><img src="../assets/photos/DcU8f5XtZJd-sm.jpg" alt="Cloud-themed birthday sign above a cream arch." style="object-position:50% 25%"><figcaption>a birthday</figcaption></figure>
+      <figure class="tuck t2"><img src="../assets/photos/DVhcoK1EX6w-sm.jpg" alt="Gold filigree charger with cobalt napkin and printed menu."><figcaption>a milestone</figcaption></figure>
+      <figure class="tuck t3"><img src="../assets/photos/DU4vSsCjR9d-sm.jpg" alt="Wedding table with gold candelabra and roses." style="object-position:55% 50%"><figcaption>a wedding</figcaption></figure>
+      <div class="paper inv">
+        <span class="foil"></span>
+        <img class="logo" src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor">
+        <p class="req">requests the pleasure of styling</p>
+        <h1><span>Your wedding</span><i>or</i><span>Your celebration</span><i>or</i><span>Your company's evening</span></h1>
+        <p class="line">Backdrops, tables, florals and every finishing detail, set and ready before your guests arrive.</p>
+        <a class="rsvp" href="#rsvp">Kindly reply</a>
+        <a class="album-link" href="#album">or first, browse the album</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="details">
+    <div class="head"><span class="script">The details</span><h2>Three occasions, one standard</h2><p>Whether it's vows, a milestone or a company gathering, every guest list deserves a room worth dressing up for.</p></div>
+    <div class="details">
+      <article class="paper dcard arch">
+        <span class="foil"></span>
+        <div class="mount"><img src="../assets/photos/DU4vqBpDROA-sm.jpg" alt="Wedding stage with sparklers and lavender lights." loading="lazy" style="object-position:50% 45%"></div>
+        <h3>Weddings</h3><span class="script">ceremony &amp; reception</span>
+        <p>From the welcome sign at the door to the stage where you'll sit together.</p>
+        <ul><li>Stages &amp; backdrops</li><li>Reception tablescapes</li><li>Welcome signs &amp; florals</li></ul>
+      </article>
+      <article class="paper dcard">
+        <span class="foil"></span>
+        <div class="mount"><img src="../assets/photos/DVhdXhCkaIM-sm.jpg" alt="Blue and white birthday cake with gold pearls." loading="lazy" style="object-position:40% 50%"></div>
+        <h3>Celebrations</h3><span class="script">birthdays &amp; milestones</span>
+        <p>Milestone birthdays, first birthdays, showers and anniversaries, styled around the guest of honour.</p>
+        <ul><li>Themed backdrops &amp; lounges</li><li>Cake &amp; dessert settings</li><li>Personalised signage</li></ul>
+      </article>
+      <article class="paper dcard">
+        <span class="foil"></span>
+        <div class="mount empty"><span>photograph to follow</span></div>
+        <h3>Corporate</h3><span class="script">launches &amp; galas</span>
+        <p>Product launches, galas, award evenings and staff celebrations, set to match your brand.</p>
+        <ul><li>Branded stages &amp; photo walls</li><li>Gala dinner tables</li><li>Reception &amp; lounge areas</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="head"><span class="script">The menu</span><h2>How we work, course by course</h2></div>
+    <div class="menu-wrap">
+      <figure class="print"><img src="../assets/photos/DVhcg2tkQbF-sm.jpg" alt="A cobalt and gold menu card standing on a dressed table." loading="lazy" style="object-position:60% 55%"><figcaption>menus, matched to the napkins</figcaption></figure>
+      <div class="paper menucard">
+        <span class="foil"></span>
+        <span class="script big">Menu</span>
+        <p class="sub">Houzz of Dazzle</p>
+        <div class="course"><h3>To begin</h3><b>A conversation</b><p>Your occasion, your venue, your guests and the feeling you'd like the room to have.</p></div>
+        <div class="course"><h3>The main</h3><b>Concept &amp; palette</b><p>A mood board and a plan for the room, refined together until it feels right.</p></div>
+        <div class="course"><h3>On the side</h3><b>Every detail</b><p>Florals, linens, signage, lounges and draping, sourced to suit the palette.</p></div>
+        <div class="course"><h3>To finish</h3><b>The reveal</b><p>Installation and styling on the day, completed before the doors open.</p></div>
+        <p class="thanks">with thanks</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="album">
+    <div class="head"><span class="script">The album</span><h2>Rooms we've dressed</h2></div>
+    <div class="album paper">
+      <div class="album-grid">
+        <figure class="ph wide"><img src="../assets/photos/DU4th4YDcgv.jpg" alt="Wedding stage beneath crossing lavender beams." loading="lazy" style="object-position:50% 40%"><figcaption>the stage, lilac wedding</figcaption></figure>
+        <figure class="ph"><img src="../assets/photos/DVheWRlEa0f-sm.jpg" alt="Cream sofa before cobalt velvet." loading="lazy" style="object-position:50% 70%"><figcaption>the lounge</figcaption></figure>
+        <figure class="ph"><img src="../assets/photos/DU4tXeHDYq8-sm.jpg" alt="Candelabra with mauve roses along a wedding table." loading="lazy"><figcaption>roses &amp; vines</figcaption></figure>
+        <figure class="ph"><img src="../assets/photos/DVhjUTAjNRK-sm.jpg" alt="Blue velvet backdrop with gold monogram and florals." loading="lazy" style="object-position:70% 50%"><figcaption>velvet &amp; gold</figcaption></figure>
+        <figure class="ph"><img src="../assets/photos/DU4uQ1mDXqm-sm.jpg" alt="Wedding place setting with gold charger and lilac napkin." loading="lazy"><figcaption>table seven</figcaption></figure>
+        <figure class="ph empty"><div class="blank"><div><span>reserved for a corporate evening</span><small>Photograph to come</small></div></div></figure>
+        <figure class="ph"><img src="../assets/photos/DU4usyfjTJD-sm.jpg" alt="Wedding reception with aisle runner and round tables." loading="lazy"><figcaption>the reception</figcaption></figure>
+        <figure class="ph wide"><img src="../assets/photos/DVhicf9jOyG.jpg" alt="Long birthday table in navy, gold and white." loading="lazy" style="object-position:50% 50%"><figcaption>the long table, milestone birthday</figcaption></figure>
+        <figure class="ph wide"><img src="../assets/photos/DU4vSsCjR9d.jpg" alt="Round wedding table with tall candelabra centrepiece." loading="lazy" style="object-position:50% 60%"><figcaption>candlelight &amp; roses</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rsvp">
+    <div class="paper rsvp-card">
+      <span class="foil"></span>
+      <div class="head"><span class="script">Kindly reply</span><h2>Tell us about your occasion</h2><p>We'll write back to arrange a time to talk it through.</p></div>
+      <form class="rform" id="enq" novalidate>
+        <div class="rline"><label for="n">Name</label><input id="n" autocomplete="name" placeholder="Your name"></div>
+        <fieldset class="checks"><legend>You'll be celebrating</legend>
+          <label><input type="checkbox" name="t" checked>a wedding</label>
+          <label><input type="checkbox" name="t">a private celebration</label>
+          <label><input type="checkbox" name="t">a corporate event</label>
+        </fieldset>
+        <div class="two">
+          <div class="rline"><label for="d">On</label><input id="d" type="date"></div>
+          <div class="rline"><label for="g">Guests</label><input id="g" inputmode="numeric" placeholder="about how many"></div>
+        </div>
+        <div class="two">
+          <div class="rline"><label for="e">Email</label><input id="e" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="rline"><label for="v">Venue</label><input id="v" placeholder="if chosen"></div>
+        </div>
+        <div class="rline"><label for="m" style="width:100%">A note for us</label><textarea id="m" placeholder="Colours, themes, the feeling you're after"></textarea></div>
+        <div class="rsend"><button type="submit">Send reply</button><output aria-live="polite"></output></div>
+      </form>
+    </div>
+    <div class="replies">
+      <a class="paper reply" href="#" data-ph><span class="foil"></span><svg class="icon"><use href="#i-wa"/></svg><b>Reply by WhatsApp</b><small>for quick questions</small></a>
+      <a class="paper reply" href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener"><span class="foil"></span><svg class="icon"><use href="#i-ig"/></svg><b>Reply on Instagram</b><small>DM @houzzofdazzle</small></a>
+      <a class="paper reply" href="#" data-ph><span class="foil"></span><svg class="icon"><use href="#i-cal"/></svg><b>Arrange a consultation</b><small>choose a time to talk</small></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="paper"><img src="../assets/brand/logo.png" alt="Houzz of Dazzle — Events, Styling, Decor"></div>
+  <nav aria-label="Footer"><a href="#details">Details</a><a href="#menu">Menu</a><a href="#album">Album</a><a href="#rsvp">Reply</a><a href="https://www.instagram.com/houzzofdazzle/" target="_blank" rel="noopener">Instagram</a></nav>
+  <small>Event styling &amp; decor for weddings, private celebrations and corporate events. Photography from @houzzofdazzle. © 2026 Houzz of Dazzle.</small>
+</footer>
+
+<script>
+const prog=document.getElementById('prog'),mb=document.querySelector('.menu-btn');
+const setP=o=>{prog.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setP(true));
+prog.querySelector('.x').addEventListener('click',()=>setP(false));
+prog.addEventListener('click',e=>{if(e.target===prog)setP(false)});
+prog.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setP(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setP(false)});
+document.getElementById('enq').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('output').textContent='Design preview: replies are not sent yet.'});
+document.querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.querySelector('small').textContent='link to be connected'}));
+</script>
+<script src="../assets/review-bar.js" defer></script>
+</body>
+</html>
